@@ -5,3 +5,6 @@ venv
 .venv
 screenshots
 hackathon
+.venv
+venv
+app/.ocr_cache

@@ -16,6 +16,8 @@
 
 [How many questions you added in `eval/`, why you chose them, and the one command that runs them.]
 
+Role checks and the 53 scenario questions, in one command: `python eval/run.py`
+
 ## One improvement you measured
 
 | What you changed | Points before | Points after | Kept? |
