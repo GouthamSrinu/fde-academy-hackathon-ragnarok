@@ -174,6 +174,7 @@ class Index:
         for cid in cand:
             h = self._hit(cid, fused[cid])
             body = re.sub(r"\W+", " ", h.text.split("\n", 1)[-1].lower())
+            body = re.sub(r"^\s*part [a-z] [^\n]{0,60}?(?=[a-z]\d)", "", body)
             body = re.sub(r"claims desk weekly bulletin week of \d+ \w+ \d+", "", body).strip()
             if body in seen:
                 continue  # the same sentence repeated in many weekly bulletins counts once
@@ -190,7 +191,7 @@ class Index:
                 h.score = h.score * 100
         # authority prior: a clause of the wording should outrank a bulletin or the FAQ that paraphrases it
         for h in hits:
-            h.score += (h.authority or 0) / 30.0
+            h.score += (h.authority or 0) / 60.0
         hits.sort(key=lambda h: -h.score)
         return hits[:k]
 

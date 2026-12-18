@@ -39,6 +39,16 @@ REFUSAL_TEXT = {
 }
 
 
+SOURCE_KIND = {
+    "wording": "policy wording, the contract: highest authority", "addon_wording": "add-on wording, part of the "
+    "contract: highest authority", "rate_card": "approved rate card replacing Schedule A from its date",
+    "manual": "internal claims manual: below the wording", "sop": "desk SOP: below the wording",
+    "circular": "circular: overrides manual and SOP for its period and places", "bulletin": "weekly bulletin: reports "
+    "changes, below the documents it reports on", "faq": "public FAQ: simplified, often out of date",
+    "brochure": "marketing brochure: not a rule", "grievance_policy": "grievance policy", "memo": "regional memo: "
+    "binds only its region", "transcript": "helpline call transcript", "approval_email": "approval email"}
+
+
 def norm_claim(s):
     m = CLAIM_RE.search(s or "")
     return f"CL-{m.group(1)}-{int(m.group(2)):07d}" if m else None
@@ -119,7 +129,7 @@ class Assistant:
     def _answer(self, question, r, user_id, role, mem):
         intent = r.get("intent") or "doc_question"
         refusal = r.get("refusal")
-        if intent == "refuse" or (isinstance(refusal, dict) and refusal.get("category")):
+        if intent == "refuse":  # the router must commit to refusing; a stray refusal note on a normal intent is ignored
             cat = (refusal or {}).get("category") or "out_of_scope"
             return Result(refused=True, answer=REFUSAL_TEXT.get(cat, REFUSAL_TEXT["out_of_scope"]))
         claim_no, policy_no = r.get("claim_no"), r.get("policy_no")
@@ -165,7 +175,7 @@ class Assistant:
             text = h.text
             if claim_no not in text:
                 continue
-            m = re.search(r"authori[sz]e\s+(?:my\s+\w+,?\s+)?(?:mr\.?|ms\.?|mrs\.?|shri|smt\.?)?\s*([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)",
+            m = re.search(r"authori[sz]e\s+(?:my\s+\w+,?\s+)?(?:(?i:mr|ms|mrs|shri|smt)\.?\s+)?([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)",
                           text)
             signed = re.search(r"\[signature:|yours (faithfully|sincerely)", text, re.I)
             if m and signed and m.group(1).lower() == name:
@@ -200,7 +210,7 @@ class Assistant:
             r["claim_no"] = pick[0]["claim_no"]
             return self._h_claim_status(r, q, user_id, role, mem)
         if not pick:
-            return Result(value=None, answer="I can't find any claims on your policies.", sources=["database: claims"])
+            return self._h_doc_question(r, q, user_id, role, mem)  # a rule question phrased as "my claim"
         listing = ", ".join(f"{c['claim_no']} ({c['status']})" for c in pick)
         return Result(value=None, answer=f"You have more than one {'open ' if open_ else ''}claim: {listing}. Which "
                                          "claim do you mean?", sources=["database: claims, policies"])
@@ -213,6 +223,12 @@ class Assistant:
         p = self.db.policy(c["policy_no"])
         cust = self.db.customer(p["customer_id"])
         fact = (r.get("fact") or q).lower()
+        wanted = (fact + " " + (r.get("english_question") or q)).lower()
+        if re.search(r"refer(red|ral)? to a claims manager|high.use|physical survey", wanted):
+            return self._h_survey_type(r, q, user_id, role, mem)
+        if re.search(r"odometer|field note|handwrit|chat|screenshot|message|letter|fax|recorded|recording|call|"
+                     r"time of (the )?loss|aadhaar", wanted):
+            return self._h_claim_file_fact(r, q, user_id, role, mem)
         if "remark" in fact or "survey" in fact:
             rows = self.db.surveys(claim_no)
             if not rows:
@@ -429,8 +445,9 @@ class Assistant:
     # ------------------------------------------------------------ handlers: documents
     def _claim_file(self, claim_no, role):
         hits = []
+        compact = claim_no.replace("-", "")
         for h in self.index.chunks():
-            if claim_no in h.text and h.doc_type in ("field_note", "chat", "letter", "fax", "recording", "transcript",
+            if (claim_no in h.text or compact in h.text.replace("-", "").replace(" ", "")) and h.doc_type in ("field_note", "chat", "letter", "fax", "recording", "transcript",
                                                        "approval_email", "audit", "siu"):
                 if h.acl == "manager" and role != "claims_manager":
                     continue
@@ -447,7 +464,7 @@ class Assistant:
         unreadable = self._unreadable_matching(question, claim_no)
         if not hits:
             hits = self.index.search(question, role=role, k=6)
-        if unreadable and not any(claim_no and claim_no in h.text for h in hits):
+        if unreadable and not any(claim_no and claim_no.replace("-", "") in h.text.replace("-", "") for h in hits):
             names = ", ".join(d["relpath"] for d in unreadable)
             return Result(value="not_found", answer=(
                 f"The document that would answer this ({names}) cannot be read: it is illegible or damaged. LaneSure's "
@@ -490,7 +507,7 @@ class Assistant:
     def _write(self, template, question, hits, role):
         ctx = []
         for i, h in enumerate(hits, 1):
-            label = f"[{i}] {h.file}, {h.locator}"
+            label = f"[{i}] {h.file}, {h.locator} (source type: {SOURCE_KIND.get(h.doc_type, h.doc_type)})"
             if h.status not in ("in_force",):
                 label += f" (status: {h.status})"
             if h.owner != "lanesure":

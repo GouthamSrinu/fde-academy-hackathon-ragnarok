@@ -182,9 +182,10 @@ def classify(doc):
     # who may see it
     if doc.doc_type == "siu" or re.search(r"\b(restricted|claims managers only)\b", t[:600], re.I):
         doc.acl = "manager"
-    elif doc.doc_type in ("manual", "sop", "circular", "bulletin", "memo", "approval_email", "transcript",
-                          "recording", "field_note", "chat", "letter", "fax", "audit", "it_ticket", "garage_register",
-                          "labour_rate_card", "rate_table", "surveyor_guidelines"):
+    elif doc.doc_type in ("approval_email", "transcript", "recording", "field_note", "chat", "letter", "fax", "audit",
+                          "it_ticket"):
+        # documents about other people's claims: staff only. Rules (manual, SOP, circulars...) may be explained to
+        # anyone; customers are limited to their own records, not kept from the rules.
         doc.acl = "staff"
 
     doc.authority = AUTHORITY.get(doc.doc_type, 30)

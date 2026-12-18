@@ -189,7 +189,8 @@ def read_pdf(path, sha, passwords=()):
                     raw.pages.append((loc, vtext))
                 else:
                     # the text layer is reliable; keep it and add anything only the image shows (tables in images)
-                    extra = vtext if len(_numbers(vtext) - _numbers(text)) >= 2 else ""
+                    extra = vtext if (len(_numbers(vtext) - _numbers(text)) >= 2 or "|" in vtext or
+                                      len(vtext.strip()) > 1.3 * len(text.strip())) else ""
                     raw.pages.append((loc, text + ("\n" + extra if extra else "")))
             else:
                 raw.pages.append((loc, vtext))
