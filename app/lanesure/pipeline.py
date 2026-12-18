@@ -198,7 +198,17 @@ class Assistant:
                 ans += f" {rupees(sum(p['amount'] for p in pays))} was paid on {fmt_date(to_date(pays[-1]['paid_on']))}."
         if c["status"] == "rejected" and c.get("rejection_reason"):
             ans += f" Reason: {c['rejection_reason']}."
-        return Result(value=c["status"], answer=ans, sources=["database: claims"])
+        res = Result(value=c["status"], answer=ans, sources=["database: claims"])
+        asked = re.search(r"\b(approved|settled|paid|rejected|surveyed|assessed|referred|intimated)\b",
+                          r.get("english_question") or q, re.I)
+        if _yes_no(r, q) and asked:
+            word = asked.group(1).lower()
+            done = {"approved": ("approved", "settled"), "paid": ("settled",), "settled": ("settled",),
+                    "assessed": ("assessed", "approved", "settled"), "surveyed": ("surveyed", "assessed", "approved",
+                    "settled"), "rejected": ("rejected",), "referred": ("referred",), "intimated": ("intimated",)}[word]
+            res.value = "yes" if c["status"] in done else "no"
+            res.answer = ("Yes. " if res.value == "yes" else "No. ") + ans
+        return res
 
     def _h_my_claims(self, r, q, user_id, role, mem):
         if role != "customer":
@@ -312,11 +322,38 @@ class Assistant:
     def _h_payable(self, r, q, user_id, role, mem):
         if not r.get("claim_no"):
             return self._h_my_claims(r, q, user_id, role, mem)
-        return self.rules.payable(r["claim_no"])
+        res = self.rules.payable(r["claim_no"])
+        question = r.get("english_question") or q
+        if _yes_no(r, q) and re.search(r"engine|water|flood", question, re.I) and isinstance(res.value, (int, float)):
+            excluded = [ln for ln in res.facts.get("lines", []) if ln[3] == "excluded (E4)"]
+            w = res.facts.get("wording", "")
+            if excluded:
+                res.value = "no"
+                res.answer = (f"No. Water damage to the engine ({', '.join(x[0] for x in excluded)}) is excluded by clause "
+                              f"E4 because the policy has no Engine Protect add-on. The rest of the claim is payable: "
+                              + res.answer)
+                res.sources = [f"{w}, clause E4"] + res.sources
+            else:
+                res.value = "yes"
+                res.answer = "Yes. " + res.answer
+        return res
 
     def _h_approval_authority(self, r, q, user_id, role, mem):
         if not r.get("claim_no"):
             return Result(value=None, answer="Which claim do you mean? Please give the claim number.")
+        question = (r.get("english_question") or "") + " " + (q or "")
+        c = self.db.claim(r["claim_no"])
+        asks_record = re.search(r"\bwho\s+(has\s+|had\s+)?(approved|signed off)\b|\bapproved by\b|\bapprover\b", question, re.I)
+        asks_rule = re.search(r"\b(can|could|may|authority|allowed|should|must|entitled)\b", question, re.I)
+        if asks_record and (not asks_rule or c.get("approver_id")) and c["status"] in ("approved", "settled"):
+            if c.get("approver_id"):
+                s = self.db.staff(c["approver_id"]) or {}
+                return Result(value=s.get("full_name"), answer=(
+                    f"Claim {c['claim_no']} was approved by {s.get('full_name')} ({c['approver_id']}, "
+                    f"{(s.get('role') or '').replace('_', ' ')}); its status is {c['status']}."),
+                    sources=["database: claims, staff"])
+            return Result(value=None, answer=f"Claim {c['claim_no']} has not been approved yet; its status is "
+                                             f"{c['status']}.", sources=["database: claims"])
         return self.rules.authority(r["claim_no"])
 
     def _h_intimation_check(self, r, q, user_id, role, mem):
@@ -328,9 +365,23 @@ class Assistant:
         if r.get("claim_no"):
             r["policy_no"] = self.db.claim(r["claim_no"])["policy_no"]
         if r.get("policy_no"):
-            return self.rules.intimation_limit_for_policy(r["policy_no"])
+            return self._compare_claim(r, q, self.rules.intimation_limit_for_policy(r["policy_no"]))
         start = to_date(r.get("policy_start_date")) or to_date(r.get("as_of_date")) or config.TODAY
-        return self.rules.intimation_limit_for_policy(start=start)
+        return self._compare_claim(r, q, self.rules.intimation_limit_for_policy(start=start))
+
+    def _compare_claim(self, r, q, res):
+        """When the person quotes a period ("the FAQ says 7 days") and asks if it is right, answer yes or no."""
+        question = (r.get("english_question") or "") + " " + (q or "")
+        m = re.search(r"(\d+)[\s-]*(hours?|days?)\b", question, re.I)
+        if res.value in (None, "not_found") or not m or not (_yes_no(r, q) or _yes_no({}, q)):
+            return res
+        quoted = f"{m.group(1)} {m.group(2).lower().rstrip('s')}"
+        actual = str(res.value).rstrip("s")
+        res.value = "yes" if quoted == actual else "no"
+        res.answer = ("Yes. " if res.value == "yes" else f"No, not {m.group(1)} {m.group(2)}: ") + res.answer
+        if res.value == "no" and re.search(r"faq|brochure", question, re.I):
+            res.answer += " The FAQ and the brochure simplify the wording and are out of date in places; the wording governs."
+        return res
 
     def _h_survey_type(self, r, q, user_id, role, mem):
         claim_no = r.get("claim_no")
@@ -397,12 +448,24 @@ class Assistant:
 
     def _h_towing_limit(self, r, q, user_id, role, mem):
         city = r.get("city")
+        question = r.get("english_question") or q
+        metro = None
+        if re.search(r"(outside|not in|beyond)\s+(a\s+|the\s+)?metro", question, re.I):
+            metro = False
+        elif re.search(r"(within|inside|in|for)\s+(a\s+|the\s+)?metro", question, re.I):
+            metro = True
         if not city and r.get("claim_no"):
             city = self.db.claim(r["claim_no"])["loss_city"]
-        if not city:
+        if not city and metro is None:
             return Result(value=None, answer="Where did the loss happen? The towing limit depends on whether it was "
                                              "inside a Metro City (Motor Claims Manual 7.3).")
-        return self.rules.towing(city, to_date(r.get("as_of_date")) or config.TODAY)
+        res = self.rules.towing(city, to_date(r.get("as_of_date")) or config.TODAY, metro=metro)
+        amount = r.get("amount")
+        if _yes_no(r, q) and amount and isinstance(res.value, (int, float)):
+            same = abs(float(amount) - res.value) < 1
+            res.value = "yes" if same else "no"
+            res.answer = ("Yes. " if same else f"No. The limit in force is not {rupees(float(amount))}: ") + res.answer
+        return res
 
     def _h_depreciation_rate(self, r, q, user_id, role, mem):
         start = to_date(r.get("policy_start_date"))
@@ -541,7 +604,10 @@ class Assistant:
         value = out.get("value")
         if isinstance(value, str) and value.strip().lower() in ("null", "none", ""):
             value = None
-        return Result(value=value, answer=out.get("answer") or "", sources=sources)
+        answer = (out.get("answer") or "").strip()
+        if value not in (None, "not_found") and str(value).lower() not in answer.lower():
+            answer = (answer.rstrip(".") + ". " if len(answer) > 40 else "") + f"Answer: {value}."
+        return Result(value=value, answer=answer, sources=sources)
 
     def _write_from_facts(self, question, facts, role, sources):
         ctx = "\n".join(f"{k}: {v}" for k, v in facts.items() if v not in (None, ""))
@@ -588,6 +654,15 @@ class Assistant:
                 "user_id": user_id, "at": time.time(), "question": route.get("english_question", ""),
                 "claim_no": route.get("claim_no"), "policy_no": route.get("policy_no"),
                 "garage_id": route.get("garage_id"), "intent": route.get("intent")}
+
+
+YES_NO = re.compile(r"^\s*(is|are|was|were|does|do|did|has|have|had|can|could|will|would|should|must|may)\b", re.I)
+
+
+def _yes_no(r, q):
+    """A question that wants a yes or no answer (judged on the router's English rewrite)."""
+    text = (r.get("english_question") or q or "").strip()
+    return bool(YES_NO.match(text)) or bool(re.search(r"\bis (that|this|it) (right|true|correct)\?", text, re.I))
 
 
 def _is_follow_up(question):

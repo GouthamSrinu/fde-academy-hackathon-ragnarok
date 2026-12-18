@@ -419,25 +419,32 @@ class Rules:
             f"{lab['file']}, sheet {lab.get('rates_sheet')} and hidden sheet {lab.get('multipliers_sheet')}",
             f"{self.kb.manual['file']}, section 12.2", "database: garages"])
 
-    def towing(self, city, on=None):
+    def towing(self, city, on=None, metro=None):
         on = on or config.TODAY
         metro_list = self.kb.manual["metro"]
-        metro = bool(city) and city.lower() in (m.lower() for m in metro_list)
+        if metro is None:
+            metro = bool(city) and city.lower() in (m.lower() for m in metro_list)
+        city = city or ("a Metro City" if metro else "the place of loss")
         limit, used, ignored, base = self.kb.towing_limit(metro, on)
         manual = self.kb.manual["file"]
         src = []
         if used:
             src.append(f"{manual}, Annexure C, endorsement {used['id']} (section 7.3)")
+        for e in ignored:
+            src.append(f"{manual}, Annexure C, endorsement {e['id']} ({e['status']}, not in force on {fmt_date(on)})")
         src.append(f"{manual}, section 7.3")
         src.append(f"{manual}, section 1.14")
         ans = (f"{rupees(limit)} per claim. {city} {'is' if metro else 'is not'} a Metro City under definition 1.14 "
                f"(only {', '.join(metro_list)} count). Section 7.3 sets {rupees(base)} for a loss "
                f"{'within' if metro else 'outside'} a Metro City")
         if used:
-            ans += f", revised to {rupees(limit)} by endorsement {used['id']}, approved and in force from {fmt_date(used['effective'])}"
+            ans += (f", revised to {rupees(limit)} by endorsement {used['id']}, in force from {fmt_date(used['effective'])}"
+                    + (f" until it was withdrawn on {fmt_date(used['withdrawn_on'])}" if used.get("withdrawn_on") else ""))
         ans += "."
         for e in ignored:
             if e["status"] in ("proposed", "withdrawn") or (e["effective"] and e["effective"] > on):
+                if e["status"] == "withdrawn" and e.get("withdrawn_on") and e["effective"] and e["effective"] > on:
+                    continue
                 ans += (f" Endorsement {e['id']} ({rupees(e['amount'])}) is {e['status']}"
                         + (f" and not yet effective" if e['effective'] and e['effective'] > on else "")
                         + ", so it has no effect.")

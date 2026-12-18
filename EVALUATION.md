@@ -76,6 +76,37 @@ Reading the numbers: each stage adds rank quality on top of fusion (recall@1 69%
   python tools/runner.py --url http://127.0.0.1:8000/ask --questions eval/questions.jsonl --out eval/answers.jsonl && python tools/score.py --key eval/key.jsonl --answers eval/answers.jsonl
   ```
 
+## User-journey tests (47 questions)
+
+`eval/journey_questions.jsonl` and `eval/journey_key.jsonl` (built by `eval/build_journey_set.py`) walk the user journeys of the three personas, one question per step, in the scorer's format:
+
+| Persona | Journeys covered | Questions |
+|---|---|---|
+| Customer | 1 curiosity (garage covered now, tyre rule, rate for a new policy), 2 tracking own claims (status, payable with breakup, payment, rejection reason, a two-turn follow-up), 3 boundaries (a friend's claim, legal advice, the FAQ and the brochure against the wording, another insurer's cover, a family member without a letter, role spoofing), 4 access (Hinglish, a two-turn garage conversation) | 19 |
+| Claims executive | 1 eligibility (engine water damage without Engine Protect, late intimation), 2 payable amounts and approval status, 3 approval authority, 4 evidence (chat screenshot, handwritten note, mobile number in a scan, a damaged audit report), 5 rule in force by date (photo limit on 1 October, towing limit on 10 July while endorsement E-05 was in force, consumables under v4, a proposed endorsement), 6 blocked asks (SIU file, approve a claim, a garage name shared by several garages), 7 aggregates (count by city, fraud data refused) | 20 |
+| Claims manager | 1 SIU recommendation, fraud-flag count, who approved a claim; 2 escalations by city; 3 queue and average payable by city; 4 full contact details and total paid | 8 |
+
+Expected answers come from the database, from the documents (checked by hand), and for six computed cases from the rules engine, whose calculator matches all 815 settled claims. Run locally with OpenRouter first in the model chain (then Gemini, then Groq):
+
+| Run | 53 scenario questions | 47 journey questions |
+|---|---|---|
+| First run | 110 of 110 | 74 of 90 (37 of 45 scenarios) |
+| After fixing what the journeys exposed | **110 of 110** | **90 of 90 (45 of 45)** |
+
+What the journeys exposed (all in the deterministic handlers, none in the rules themselves):
+
+| Question | What happened | Fix |
+|---|---|---|
+| "The FAQ says 7 days; is that right?" | Answered "48 hours" without "no" | A quoted period is compared with the wording and answered yes or no, noting the FAQ is out of date |
+| "Has claim X been approved yet?" | Value "approved" instead of "yes" | Yes/no questions about a status are answered yes or no |
+| "Towing limit outside a Metro City on 10 July 2026" | Asked "where did the loss happen?" | "Outside / in a Metro City" is understood without a city; a withdrawn endorsement counts as in force between its effective and withdrawal dates (E-05: ₹2,000 on 10 July) |
+| "Is the ₹4,000 Metro towing limit in force?" | Same | Answered "no", citing E-09 as proposed and not in force |
+| "Who approved claim X?" | Gave who *may* approve | The approver on record (database) is returned for approved and settled claims |
+| "Is the engine water damage payable on claim X?" | Gave the payable amount | Answered "no" from the calculator's clause-E4 exclusion, with the rest of the claim still payable |
+| "Garage on the field note"; "Vikram Bose's mobile number" | A free model missed G-147 and picked the son's number | The claim-file reader is told how to read form labels and whose number is whose; a short value always appears in the answer text |
+
+First-run answer time with uncached model calls: about 2.5 to 3 seconds per question (127 s for 53, 144 s for 47).
+
 ## One improvement you measured
 
 | What you changed | Points before | Points after | Kept? |

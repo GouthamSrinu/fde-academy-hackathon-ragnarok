@@ -419,7 +419,10 @@ class Knowledge:
             applies_metro = "within a metro city" in e["text"].lower() and "outside" not in e["text"].lower()
             if applies_metro != metro:
                 continue
-            if e["status"] == "approved" and e["effective"] and e["effective"] <= on:
+            in_force = e["effective"] and e["effective"] <= on and (
+                e["status"] == "approved" or
+                (e["status"] == "withdrawn" and e.get("withdrawn_on") and on < e["withdrawn_on"]))
+            if in_force:
                 if used is None or e["effective"] >= used["effective"]:
                     used = e
             else:
