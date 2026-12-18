@@ -13,6 +13,7 @@ import glob
 import hashlib
 import os
 import re
+from datetime import datetime
 
 from fastapi import FastAPI
 from pydantic import BaseModel, field_validator
@@ -21,6 +22,8 @@ from rank_bm25 import BM25Okapi
 
 import access
 import llm as model
+from rules import tables
+from rules.payable import compute_payable, rupees
 
 # Read app/.env if it exists. A variable already set in the environment wins, so the hidden test's DATA_DIR applies.
 _ENV = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
@@ -173,6 +176,52 @@ def claim_lookup(question, db, claim_no, role, granted):
     return None
 
 
+_PAYABLE = re.compile(r"how much\b.{0,60}\b(pay|payable|owe[ds]?)\b|payable amount|\b(calculate|work out)\b.{0,60}\b(owe|pay)", re.I)
+_NOT_A_CALCULATION = re.compile(r"\b(who|authority|was paid|been paid|paid on)\b", re.I)
+
+
+def payable_answer(db, claim_no):
+    claim = db.execute("SELECT status, payable_amount FROM claims WHERE claim_no = ?", (claim_no,)).fetchone()
+    if claim is None:
+        return None
+    if claim["status"] == "rejected":
+        return reply(f"Claim {claim_no} was rejected, so nothing is payable on it.", 0, ["database: claims"])
+    result = compute_payable(claim_no, db)
+    if result is None:
+        return None
+    head = f"On the policy terms (wording {result['version']}), LaneSure owes {rupees(result['value'])} on claim {claim_no}"
+    head += "." if claim["status"] in ("approved", "settled") else ", subject to approval."
+    notes = list(result["notes"])
+    if claim["payable_amount"] is not None and claim["payable_amount"] != result["value"]:
+        notes.append(f"The amount recorded on the claim is {rupees(claim['payable_amount'])}, which differs.")
+    files = {}
+    for name, clause in result["clauses"]:
+        files.setdefault(name, []).append(clause)
+    sources = [f"{name}, {', '.join(c)}" for name, c in files.items()] + ["database: claims, claim_items, policies"]
+    return reply(" ".join([head, "Working: " + "; ".join(result["steps"]) + "."] + notes), result["value"], sources)
+
+
+def consumables_answer(question):
+    """A what-if about the consumables limit: a policy start date and an amount, no claim."""
+    if not re.search(r"\bconsumables?\b", question, re.I) or not re.search(r"add-?on", question, re.I):
+        return None
+    started = re.search(r"\b(\d{1,2} [A-Z][a-z]+ \d{4})\b", question)
+    amount = re.search(r"(?:₹|\bRs\.?|\bINR)\s*([\d,]+)", question, re.I)
+    if not started or not amount:
+        return None
+    try:
+        start = datetime.strptime(started[1], "%d %B %Y").date()
+    except ValueError:
+        return None
+    wording = tables.WORDINGS[tables.wording_for(start)]
+    spent = int(amount[1].replace(",", ""))
+    cap = wording["consumables_cap"]
+    paid = spent if cap is None else min(spent, cap)
+    limit = "in full" if cap is None else f"up to {rupees(cap)} a claim"
+    return reply(f"LaneSure will pay {rupees(paid)} of the {rupees(spent)}: a policy starting on {started[1]} pays "
+                 f"consumables {limit}.", paid, [f"{wording['file']}, clause C4A"])
+
+
 def claim_context(db, claim_nos):
     """The rows this person may see for the claims they asked about, as text for the model."""
     blocks = []
@@ -186,12 +235,31 @@ def claim_context(db, claim_nos):
     return blocks
 
 
+LAST_CLAIM = {}  # (user, role, conversation) -> claim numbers last asked about
+
+
 def respond(req, role, db, granted):
     declined = access.refusal(DB_PATH, req.question, role, req.user.id, db, granted)
     if declined:
         return reply(declined, refused=True)
 
     claim_nos = list(dict.fromkeys(c.upper() for c in access.CLAIM_NO.findall(req.question)))
+    # A follow-up with no claim number means the one from the last turn. The key includes the user and role,
+    # and the claim is looked up again in this request's scoped database, so nothing carries across callers.
+    turn = (req.user.id, role, req.conversation_id)
+    if req.conversation_id:
+        if claim_nos:
+            LAST_CLAIM[turn] = claim_nos
+        elif turn in LAST_CLAIM and re.search(r"\b(it|that|this|the claim|my claim)\b", req.question, re.I):
+            claim_nos = LAST_CLAIM[turn]
+
+    what_if = consumables_answer(req.question) if not claim_nos else None
+    if what_if:
+        return what_if
+    if len(claim_nos) == 1 and _PAYABLE.search(req.question) and not _NOT_A_CALCULATION.search(req.question):
+        computed = payable_answer(db, claim_nos[0])
+        if computed:
+            return computed
     if len(claim_nos) == 1:
         direct = claim_lookup(req.question, db, claim_nos[0], role, granted)
         if direct:

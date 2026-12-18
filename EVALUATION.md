@@ -10,6 +10,7 @@ Progress (`python eval/run.py`, no model key):
 |---|---|---|
 | Starter with role reading only | 2 | 0 |
 | Role-filtered access, masking, refusals | 21 | 0 |
+| Payable amounts calculated in code (P5) | 42 | 0 |
 
 ## Retrieval
 
