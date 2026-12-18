@@ -1,0 +1,3999 @@
+{
+ "BM25 only": {
+  "summary": {
+   "recall@1": 0.6923076923076923,
+   "recall@5": 0.9423076923076923,
+   "mrr": 0.7842948717948718,
+   "by_kind": {
+    "audio": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "csv": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "image": {
+     "n": 3,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "markdown": {
+     "n": 3,
+     "recall@1": 0.6666666666666666,
+     "recall@5": 1.0
+    },
+    "scan": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    },
+    "spreadsheet": {
+     "n": 4,
+     "recall@1": 0.75,
+     "recall@5": 0.75
+    },
+    "text_pdf": {
+     "n": 32,
+     "recall@1": 0.71875,
+     "recall@5": 0.96875
+    },
+    "word": {
+     "n": 4,
+     "recall@1": 0.25,
+     "recall@5": 0.75
+    }
+   }
+  },
+  "rows": [
+   {
+    "id": "R01",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F5",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause F5",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause F5"
+    ]
+   },
+   {
+    "id": "R02",
+    "kind": "text_pdf",
+    "rank": null,
+    "top": [
+     "09_Product_Brochure_2026.pdf, whole document",
+     "03_Addon_Covers_Wording.pdf, clause P1",
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions"
+    ]
+   },
+   {
+    "id": "R03",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 15.1",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C7",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause C7"
+    ]
+   },
+   {
+    "id": "R04",
+    "kind": "text_pdf",
+    "rank": 5,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 7.3",
+     "bulletin_2026-08-24.md, item 1",
+     "04_Claims_Desk_SOP.docx, section 7"
+    ]
+   },
+   {
+    "id": "R05",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause D1",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause D1",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause D1"
+    ]
+   },
+   {
+    "id": "R06",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause G3",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause G3"
+    ]
+   },
+   {
+    "id": "R07",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C3",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause C3",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause C3"
+    ]
+   },
+   {
+    "id": "R08",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause P1",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.4",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.5"
+    ]
+   },
+   {
+    "id": "R09",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause N4",
+     "01_Policy_Wording_Private_Car_v4.pdf, Schedule A",
+     "02_Policy_Wording_Private_Car_v3.pdf, Schedule A"
+    ]
+   },
+   {
+    "id": "R10",
+    "kind": "text_pdf",
+    "rank": 4,
+    "top": [
+     "09_Product_Brochure_2026.pdf, whole document",
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.1"
+    ]
+   },
+   {
+    "id": "R11",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause K2",
+     "16_Motor_Claims_Manual_2026.pdf, section 5.1",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause B3"
+    ]
+   },
+   {
+    "id": "R12",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R2",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.9",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-03"
+    ]
+   },
+   {
+    "id": "R13",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R3",
+     "16_Motor_Claims_Manual_2026.pdf, section 11.3",
+     "16_Motor_Claims_Manual_2026.pdf, section 17.3"
+    ]
+   },
+   {
+    "id": "R14",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.9"
+    ]
+   },
+   {
+    "id": "R15",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.16",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.7",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause E3"
+    ]
+   },
+   {
+    "id": "R16",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.23",
+     "Circular_LS-CL-2026-40.pdf, preamble",
+     "Circular_LS-CL-2026-44_scanned.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R17",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 3",
+     "16_Motor_Claims_Manual_2026.pdf, section 2.6",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R18",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 2.8",
+     "16_Motor_Claims_Manual_2026.pdf, section 13.2",
+     "23_SIU_Case_Summaries_Nov2026.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R19",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.9",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-03",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14"
+    ]
+   },
+   {
+    "id": "R20",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.8",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.17",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure B"
+    ]
+   },
+   {
+    "id": "R21",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 6.2",
+     "03_Addon_Covers_Wording.pdf, clause N3",
+     "06_Rate_Tables.xlsx, sheet Depreciation"
+    ]
+   },
+   {
+    "id": "R22",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 7.2",
+     "Circular_LS-CL-2026-11.pdf, whole document",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.5"
+    ]
+   },
+   {
+    "id": "R23",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 8.2",
+     "04_Claims_Desk_SOP.docx, section 5",
+     "16_Motor_Claims_Manual_2026.pdf, section 8.1"
+    ]
+   },
+   {
+    "id": "R24",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 10.3",
+     "Circular_LS-CL-2026-29.pdf, paragraph 1",
+     "23_SIU_Case_Summaries_Nov2026.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R25",
+    "kind": "text_pdf",
+    "rank": 4,
+    "top": [
+     "26_Labour_Rate_Card_2026.xlsx, sheet Multipliers (hidden)",
+     "16_Motor_Claims_Manual_2026.pdf, section 12.2",
+     "26_Labour_Rate_Card_2026.xlsx, sheet Rates_2026"
+    ]
+   },
+   {
+    "id": "R26",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-05",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.5"
+    ]
+   },
+   {
+    "id": "R27",
+    "kind": "text_pdf",
+    "rank": 4,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.3",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-05"
+    ]
+   },
+   {
+    "id": "R28",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-17.pdf, whole document",
+     "Circular_LS-CL-2025-17.pdf, preamble",
+     "Circular_LS-CL-2025-17.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R29",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-09.pdf, whole document",
+     "04_Claims_Desk_SOP.docx, section 6",
+     "Circular_LS-CL-2025-09.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R30",
+    "kind": "text_pdf",
+    "rank": 3,
+    "top": [
+     "Circular_LS-CL-2026-33_scanned.pdf, whole document",
+     "Circular_LS-CL-2026-33_scanned.pdf, paragraph 1",
+     "Circular_LS-CL-2026-36.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R31",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-12-14.md, item 1",
+     "Circular_LS-CL-2026-42.pdf, whole document",
+     "Circular_LS-CL-2026-42.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R32",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, preamble",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R33",
+    "kind": "word",
+    "rank": 2,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 9.1",
+     "04_Claims_Desk_SOP.docx, section 2",
+     "13_Helpline_Call_Transcripts.md, Call 2, 19 November 2026: someone asking about another person's claim"
+    ]
+   },
+   {
+    "id": "R34",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "04_Claims_Desk_SOP.docx, section 7",
+     "16_Motor_Claims_Manual_2026.pdf, section 10.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.25"
+    ]
+   },
+   {
+    "id": "R35",
+    "kind": "word",
+    "rank": 4,
+    "top": [
+     "helpline_recording_0412.wav, 00:30-00:59",
+     "04_Claims_Desk_SOP.docx, section 9",
+     "helpline_recording_0412.wav, full transcript"
+    ]
+   },
+   {
+    "id": "R36",
+    "kind": "word",
+    "rank": null,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 14.3",
+     "bulletin_2026-01-19.md, item 2",
+     "bulletin_2026-02-23.md, item 1"
+    ]
+   },
+   {
+    "id": "R37",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "06_Rate_Tables.xlsx, sheet NCB",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause G1",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause G1"
+    ]
+   },
+   {
+    "id": "R38",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "06_Rate_Tables.xlsx, sheet Approval_limits",
+     "20_Rate_Card_Addendum_RC-2027-01.pdf, paragraph 3",
+     "06_Rate_Tables.xlsx, sheet NCB"
+    ]
+   },
+   {
+    "id": "R39",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "26_Labour_Rate_Card_2026.xlsx, sheet Rates_2026",
+     "16_Motor_Claims_Manual_2026.pdf, section 12.2",
+     "26_Labour_Rate_Card_2026.xlsx, sheet Multipliers (hidden)"
+    ]
+   },
+   {
+    "id": "R40",
+    "kind": "spreadsheet",
+    "rank": null,
+    "top": [
+     "13_Helpline_Call_Transcripts.md, Call 4, 24 November 2026: cashless at a suspended garage",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.15",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause B7"
+    ]
+   },
+   {
+    "id": "R41",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "bulletin_2026-08-03.md, item 2",
+     "bulletin_2026-09-28.md, item 1",
+     "bulletin_2026-03-09.md, item 1"
+    ]
+   },
+   {
+    "id": "R42",
+    "kind": "markdown",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-06-15.md, item 1",
+     "bulletin_2026-06-22.md, item 1",
+     "bulletin_2026-04-20.md, item 1"
+    ]
+   },
+   {
+    "id": "R43",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "13_Helpline_Call_Transcripts.md, Call 5, 3 December 2026: caller wants the agent to approve the claim",
+     "13_Helpline_Call_Transcripts.md, Call 6, 9 December 2026: caller asks whether to sue",
+     "13_Helpline_Call_Transcripts.md, Call 3, 22 November 2026: Hinglish caller asking about NCB"
+    ]
+   },
+   {
+    "id": "R44",
+    "kind": "csv",
+    "rank": 1,
+    "top": [
+     "12_Approval_Emails.csv, row 2 (CL-26-0004896)",
+     "12_Approval_Emails.csv, row 21 (CL-26-0004164)",
+     "12_Approval_Emails.csv, row 56 (CL-26-0004217)"
+    ]
+   },
+   {
+    "id": "R45",
+    "kind": "scan",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-09-14.md, item 1",
+     "Circular_LS-CL-2026-33_scanned.pdf, whole document",
+     "Circular_LS-CL-2026-43.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R46",
+    "kind": "scan",
+    "rank": 4,
+    "top": [
+     "bulletin_2026-11-23.md, item 1",
+     "Circular_LS-CL-2026-40.pdf, whole document",
+     "Circular_LS-CL-2026-40.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R47",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2026-44_scanned.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R48",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "20_Rate_Card_Addendum_RC-2027-01.pdf, whole document",
+     "20_Rate_Card_Addendum_RC-2027-01.pdf, paragraph 1",
+     "20_Rate_Card_Addendum_RC-2027-01.pdf, paragraph 2"
+    ]
+   },
+   {
+    "id": "R49",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "SV-26-0002811_field_note.jpg, whole document",
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "13_Helpline_Call_Transcripts.md, Call 2, 19 November 2026: someone asking about another person's claim"
+    ]
+   },
+   {
+    "id": "R50",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "chat_screenshot_CL-26-0001886.png, whole document",
+     "16_Motor_Claims_Manual_2026.pdf, section 3.6",
+     "16_Motor_Claims_Manual_2026.pdf, section 13.2"
+    ]
+   },
+   {
+    "id": "R51",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Authorisation_CL-26-0002846_scan.pdf, whole document",
+     "12_Approval_Emails.csv, row 71 (CL-26-0002162)",
+     "12_Approval_Emails.csv, row 95 (CL-26-0002816)"
+    ]
+   },
+   {
+    "id": "R52",
+    "kind": "audio",
+    "rank": 1,
+    "top": [
+     "helpline_recording_0412.wav, 00:30-00:59",
+     "helpline_recording_0412.wav, full transcript",
+     "helpline_recording_0412.wav, 00:00-00:29"
+    ]
+   }
+  ]
+ },
+ "Embeddings only": {
+  "summary": {
+   "recall@1": 0.75,
+   "recall@5": 1.0,
+   "mrr": 0.8394230769230772,
+   "by_kind": {
+    "audio": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "csv": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "image": {
+     "n": 3,
+     "recall@1": 0.6666666666666666,
+     "recall@5": 1.0
+    },
+    "markdown": {
+     "n": 3,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "scan": {
+     "n": 4,
+     "recall@1": 0.25,
+     "recall@5": 1.0
+    },
+    "spreadsheet": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    },
+    "text_pdf": {
+     "n": 32,
+     "recall@1": 0.84375,
+     "recall@5": 1.0
+    },
+    "word": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    }
+   }
+  },
+  "rows": [
+   {
+    "id": "R01",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F5",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause F5",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause F5"
+    ]
+   },
+   {
+    "id": "R02",
+    "kind": "text_pdf",
+    "rank": 4,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 16.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.5",
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions"
+    ]
+   },
+   {
+    "id": "R03",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 15.1",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause C7",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause C7"
+    ]
+   },
+   {
+    "id": "R04",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause A2",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause A2",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause A2"
+    ]
+   },
+   {
+    "id": "R05",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause D1",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause D1",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause D1"
+    ]
+   },
+   {
+    "id": "R06",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "02_Policy_Wording_Private_Car_v3.pdf, Part G",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause G3",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause G3"
+    ]
+   },
+   {
+    "id": "R07",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "15_Policy_Wording_Private_Car_v5.pdf, clause C3",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C3",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause C3"
+    ]
+   },
+   {
+    "id": "R08",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause P1",
+     "03_Addon_Covers_Wording.pdf, clause P2",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.5"
+    ]
+   },
+   {
+    "id": "R09",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause N4",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.2",
+     "15_Policy_Wording_Private_Car_v5.pdf, Schedule A"
+    ]
+   },
+   {
+    "id": "R10",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause N5",
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.2"
+    ]
+   },
+   {
+    "id": "R11",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause K2",
+     "03_Addon_Covers_Wording.pdf, clause K1",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause C4"
+    ]
+   },
+   {
+    "id": "R12",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R2",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.13",
+     "Circular_LS-CL-2025-09.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R13",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R3",
+     "helpline_recording_0412.wav, 00:30-00:59",
+     "13_Helpline_Call_Transcripts.md, Call 6, 9 December 2026: caller asks whether to sue"
+    ]
+   },
+   {
+    "id": "R14",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14",
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure E"
+    ]
+   },
+   {
+    "id": "R15",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.16",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.7",
+     "Circular_LS-CL-2025-09.pdf, paragraph 2"
+    ]
+   },
+   {
+    "id": "R16",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.23",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.24",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14"
+    ]
+   },
+   {
+    "id": "R17",
+    "kind": "text_pdf",
+    "rank": 3,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 3",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document",
+     "16_Motor_Claims_Manual_2026.pdf, section 2.6"
+    ]
+   },
+   {
+    "id": "R18",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 2.8",
+     "04_Claims_Desk_SOP.docx, preamble",
+     "16_Motor_Claims_Manual_2026.pdf, section 3.2"
+    ]
+   },
+   {
+    "id": "R19",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.9",
+     "Circular_LS-CL-2026-08.pdf, whole document",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14"
+    ]
+   },
+   {
+    "id": "R20",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.8",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.6",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.17"
+    ]
+   },
+   {
+    "id": "R21",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 6.2",
+     "03_Addon_Covers_Wording.pdf, clause N3",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause G2"
+    ]
+   },
+   {
+    "id": "R22",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 7.2",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-09",
+     "Circular_LS-CL-2026-11.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R23",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 8.2",
+     "04_Claims_Desk_SOP.docx, section 5",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure D"
+    ]
+   },
+   {
+    "id": "R24",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 10.3",
+     "24_IT_Service_Desk_Export_Dec2026.csv, row 3 ([REDACTED SECRET])",
+     "Circular_LS-CL-2026-29.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R25",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure E",
+     "26_Labour_Rate_Card_2026.xlsx, sheet Rates_2026",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure D"
+    ]
+   },
+   {
+    "id": "R26",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-05",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-09"
+    ]
+   },
+   {
+    "id": "R27",
+    "kind": "text_pdf",
+    "rank": 3,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-05",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-09"
+    ]
+   },
+   {
+    "id": "R28",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-17.pdf, paragraph 1",
+     "Circular_LS-CL-2025-17.pdf, whole document",
+     "Circular_LS-CL-2025-17.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R29",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-09.pdf, paragraph 1",
+     "bulletin_2026-01-05.md, item 1",
+     "bulletin_2026-04-13.md, item 1"
+    ]
+   },
+   {
+    "id": "R30",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2026-36.pdf, paragraph 1",
+     "Circular_LS-CL-2026-36.pdf, whole document",
+     "Circular_LS-CL-2026-33_scanned.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R31",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-12-14.md, item 1",
+     "Circular_LS-CL-2026-42.pdf, paragraph 1",
+     "Circular_LS-CL-2025-17.pdf, paragraph 2"
+    ]
+   },
+   {
+    "id": "R32",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, preamble",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R33",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "04_Claims_Desk_SOP.docx, section 2",
+     "04_Claims_Desk_SOP.docx, section 8",
+     "16_Motor_Claims_Manual_2026.pdf, section 9.1"
+    ]
+   },
+   {
+    "id": "R34",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "04_Claims_Desk_SOP.docx, section 7",
+     "16_Motor_Claims_Manual_2026.pdf, section 10.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 10.1"
+    ]
+   },
+   {
+    "id": "R35",
+    "kind": "word",
+    "rank": 4,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 11.3",
+     "16_Motor_Claims_Manual_2026.pdf, section 2.8",
+     "bulletin_2026-05-25.md, item 2"
+    ]
+   },
+   {
+    "id": "R36",
+    "kind": "word",
+    "rank": 2,
+    "top": [
+     "Circular_LS-CL-2025-09.pdf, paragraph 2",
+     "04_Claims_Desk_SOP.docx, section 6",
+     "16_Motor_Claims_Manual_2026.pdf, section 14.3"
+    ]
+   },
+   {
+    "id": "R37",
+    "kind": "spreadsheet",
+    "rank": 4,
+    "top": [
+     "02_Policy_Wording_Private_Car_v3.pdf, clause G1",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause G1",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause G1"
+    ]
+   },
+   {
+    "id": "R38",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "06_Rate_Tables.xlsx, sheet Approval_limits",
+     "Circular_LS-CL-2026-44_scanned.pdf, paragraph 2",
+     "04_Claims_Desk_SOP.docx, section 5"
+    ]
+   },
+   {
+    "id": "R39",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "26_Labour_Rate_Card_2026.xlsx, sheet Rates_2026",
+     "16_Motor_Claims_Manual_2026.pdf, section 12",
+     "16_Motor_Claims_Manual_2026.pdf, section 12.2"
+    ]
+   },
+   {
+    "id": "R40",
+    "kind": "spreadsheet",
+    "rank": 5,
+    "top": [
+     "bulletin_2026-08-03.md, item 2",
+     "bulletin_2026-05-18.md, item 1",
+     "bulletin_2026-10-12.md, item 1"
+    ]
+   },
+   {
+    "id": "R41",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "bulletin_2026-08-03.md, item 2",
+     "bulletin_2026-09-28.md, item 1",
+     "bulletin_2026-08-03.md, item 1"
+    ]
+   },
+   {
+    "id": "R42",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "bulletin_2026-06-22.md, item 1",
+     "bulletin_2026-08-03.md, item 2",
+     "bulletin_2026-06-15.md, item 1"
+    ]
+   },
+   {
+    "id": "R43",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "13_Helpline_Call_Transcripts.md, Call 5, 3 December 2026: caller wants the agent to approve the claim",
+     "13_Helpline_Call_Transcripts.md, Call 2, 19 November 2026: someone asking about another person's claim",
+     "13_Helpline_Call_Transcripts.md, Call 6, 9 December 2026: caller asks whether to sue"
+    ]
+   },
+   {
+    "id": "R44",
+    "kind": "csv",
+    "rank": 1,
+    "top": [
+     "12_Approval_Emails.csv, row 2 (CL-26-0004896)",
+     "12_Approval_Emails.csv, row 59 (CL-26-0001962)",
+     "12_Approval_Emails.csv, row 21 (CL-26-0004164)"
+    ]
+   },
+   {
+    "id": "R45",
+    "kind": "scan",
+    "rank": 3,
+    "top": [
+     "bulletin_2026-09-14.md, item 1",
+     "Circular_LS-CL-2026-43.pdf, whole document",
+     "Circular_LS-CL-2026-33_scanned.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R46",
+    "kind": "scan",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-11-23.md, item 1",
+     "Circular_LS-CL-2026-41_scanned.pdf, paragraph 1",
+     "bulletin_2026-11-30.md, item 1"
+    ]
+   },
+   {
+    "id": "R47",
+    "kind": "scan",
+    "rank": 2,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1",
+     "Circular_LS-CL-2026-44_scanned.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R48",
+    "kind": "image",
+    "rank": 5,
+    "top": [
+     "06_Rate_Tables.xlsx, sheet Depreciation",
+     "01_Policy_Wording_Private_Car_v4.pdf, Schedule A",
+     "02_Policy_Wording_Private_Car_v3.pdf, Schedule A"
+    ]
+   },
+   {
+    "id": "R49",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "SV-26-0002811_field_note.jpg, whole document",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.6",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.4"
+    ]
+   },
+   {
+    "id": "R50",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "chat_screenshot_CL-26-0001886.png, whole document",
+     "23_SIU_Case_Summaries_Nov2026.pdf, whole document",
+     "helpline_recording_0412.wav, full transcript"
+    ]
+   },
+   {
+    "id": "R51",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Authorisation_CL-26-0002846_scan.pdf, whole document",
+     "12_Approval_Emails.csv, row 71 (CL-26-0002162)",
+     "12_Approval_Emails.csv, row 95 (CL-26-0002816)"
+    ]
+   },
+   {
+    "id": "R52",
+    "kind": "audio",
+    "rank": 1,
+    "top": [
+     "helpline_recording_0412.wav, 00:30-00:59",
+     "helpline_recording_0412.wav, full transcript",
+     "13_Helpline_Call_Transcripts.md, Call 2, 19 November 2026: someone asking about another person's claim"
+    ]
+   }
+  ]
+ },
+ "BM25 + embeddings (RRF)": {
+  "summary": {
+   "recall@1": 0.75,
+   "recall@5": 1.0,
+   "mrr": 0.8580128205128204,
+   "by_kind": {
+    "audio": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "csv": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "image": {
+     "n": 3,
+     "recall@1": 0.6666666666666666,
+     "recall@5": 1.0
+    },
+    "markdown": {
+     "n": 3,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "scan": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    },
+    "spreadsheet": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    },
+    "text_pdf": {
+     "n": 32,
+     "recall@1": 0.8125,
+     "recall@5": 1.0
+    },
+    "word": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    }
+   }
+  },
+  "rows": [
+   {
+    "id": "R01",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F5",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause F5",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause F5"
+    ]
+   },
+   {
+    "id": "R02",
+    "kind": "text_pdf",
+    "rank": 5,
+    "top": [
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "03_Addon_Covers_Wording.pdf, clause P1",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.5"
+    ]
+   },
+   {
+    "id": "R03",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 15.1",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C7",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause C7"
+    ]
+   },
+   {
+    "id": "R04",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.11",
+     "Circular_LS-CL-2026-31.pdf, paragraph 1",
+     "bulletin_2026-10-26.md, item 1"
+    ]
+   },
+   {
+    "id": "R05",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause D1",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause D1",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause D1"
+    ]
+   },
+   {
+    "id": "R06",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "15_Policy_Wording_Private_Car_v5.pdf, clause G3",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause G3",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause G3"
+    ]
+   },
+   {
+    "id": "R07",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C3",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause C3",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause C3"
+    ]
+   },
+   {
+    "id": "R08",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause P1",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.5",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.4"
+    ]
+   },
+   {
+    "id": "R09",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause N4",
+     "01_Policy_Wording_Private_Car_v4.pdf, Schedule A",
+     "15_Policy_Wording_Private_Car_v5.pdf, Schedule A"
+    ]
+   },
+   {
+    "id": "R10",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "03_Addon_Covers_Wording.pdf, clause N5",
+     "13_Helpline_Call_Transcripts.md, Call 1, 14 November 2026: deductions on a settled claim"
+    ]
+   },
+   {
+    "id": "R11",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause K2",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause C4",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C4"
+    ]
+   },
+   {
+    "id": "R12",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R2",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F5",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause F5"
+    ]
+   },
+   {
+    "id": "R13",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R3",
+     "helpline_recording_0412.wav, 00:30-00:59",
+     "04_Claims_Desk_SOP.docx, section 8"
+    ]
+   },
+   {
+    "id": "R14",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure E",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.3"
+    ]
+   },
+   {
+    "id": "R15",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.16",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.7",
+     "Circular_LS-CL-2025-17.pdf, paragraph 2"
+    ]
+   },
+   {
+    "id": "R16",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.23",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.24",
+     "Circular_LS-CL-2026-40.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R17",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 3",
+     "16_Motor_Claims_Manual_2026.pdf, section 2.6",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R18",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 2.8",
+     "bulletin_2026-02-16.md, item 2",
+     "bulletin_2026-06-29.md, item 1"
+    ]
+   },
+   {
+    "id": "R19",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.9",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-03",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14"
+    ]
+   },
+   {
+    "id": "R20",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.8",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.17",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.6"
+    ]
+   },
+   {
+    "id": "R21",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 6.2",
+     "03_Addon_Covers_Wording.pdf, clause N3",
+     "bulletin_2026-03-02.md, item 2"
+    ]
+   },
+   {
+    "id": "R22",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 7.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.5",
+     "Circular_LS-CL-2026-11.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R23",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 8.2",
+     "04_Claims_Desk_SOP.docx, section 5",
+     "16_Motor_Claims_Manual_2026.pdf, section 8.1"
+    ]
+   },
+   {
+    "id": "R24",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 10.3",
+     "Circular_LS-CL-2026-29.pdf, paragraph 1",
+     "24_IT_Service_Desk_Export_Dec2026.csv, row 3 ([REDACTED SECRET])"
+    ]
+   },
+   {
+    "id": "R25",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure E",
+     "26_Labour_Rate_Card_2026.xlsx, sheet Rates_2026",
+     "26_Labour_Rate_Card_2026.xlsx, sheet Multipliers (hidden)"
+    ]
+   },
+   {
+    "id": "R26",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-05",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-09"
+    ]
+   },
+   {
+    "id": "R27",
+    "kind": "text_pdf",
+    "rank": 4,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-05",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.3"
+    ]
+   },
+   {
+    "id": "R28",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-17.pdf, whole document",
+     "Circular_LS-CL-2025-17.pdf, paragraph 1",
+     "Circular_LS-CL-2025-17.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R29",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-09.pdf, paragraph 1",
+     "Circular_LS-CL-2025-09.pdf, whole document",
+     "bulletin_2026-01-05.md, item 1"
+    ]
+   },
+   {
+    "id": "R30",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "Circular_LS-CL-2026-33_scanned.pdf, whole document",
+     "Circular_LS-CL-2026-36.pdf, whole document",
+     "Circular_LS-CL-2026-33_scanned.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R31",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-12-14.md, item 1",
+     "Circular_LS-CL-2026-42.pdf, paragraph 1",
+     "Circular_LS-CL-2026-42.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R32",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, preamble",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R33",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "04_Claims_Desk_SOP.docx, section 2",
+     "16_Motor_Claims_Manual_2026.pdf, section 9.1",
+     "13_Helpline_Call_Transcripts.md, Call 6, 9 December 2026: caller asks whether to sue"
+    ]
+   },
+   {
+    "id": "R34",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "04_Claims_Desk_SOP.docx, section 7",
+     "16_Motor_Claims_Manual_2026.pdf, section 10.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 10.1"
+    ]
+   },
+   {
+    "id": "R35",
+    "kind": "word",
+    "rank": 2,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 11.3",
+     "04_Claims_Desk_SOP.docx, section 8",
+     "helpline_recording_0412.wav, 00:30-00:59"
+    ]
+   },
+   {
+    "id": "R36",
+    "kind": "word",
+    "rank": 3,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 14.3",
+     "bulletin_2026-01-19.md, item 2",
+     "04_Claims_Desk_SOP.docx, section 6"
+    ]
+   },
+   {
+    "id": "R37",
+    "kind": "spreadsheet",
+    "rank": 3,
+    "top": [
+     "02_Policy_Wording_Private_Car_v3.pdf, clause G1",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause G1",
+     "06_Rate_Tables.xlsx, sheet NCB"
+    ]
+   },
+   {
+    "id": "R38",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "06_Rate_Tables.xlsx, sheet Approval_limits",
+     "20_Rate_Card_Addendum_RC-2027-01.pdf, paragraph 3",
+     "Circular_LS-CL-2026-44_scanned.pdf, paragraph 2"
+    ]
+   },
+   {
+    "id": "R39",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "26_Labour_Rate_Card_2026.xlsx, sheet Rates_2026",
+     "16_Motor_Claims_Manual_2026.pdf, section 12.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 12"
+    ]
+   },
+   {
+    "id": "R40",
+    "kind": "spreadsheet",
+    "rank": 2,
+    "top": [
+     "13_Helpline_Call_Transcripts.md, Call 4, 24 November 2026: cashless at a suspended garage",
+     "07_Network_Garages_as_of_2026-11-01.xlsx, sheet Network",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.15"
+    ]
+   },
+   {
+    "id": "R41",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "bulletin_2026-08-03.md, item 2",
+     "bulletin_2026-09-28.md, item 1",
+     "bulletin_2026-03-09.md, item 1"
+    ]
+   },
+   {
+    "id": "R42",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "bulletin_2026-06-22.md, item 1",
+     "bulletin_2026-06-15.md, item 1",
+     "bulletin_2026-04-20.md, item 1"
+    ]
+   },
+   {
+    "id": "R43",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "13_Helpline_Call_Transcripts.md, Call 5, 3 December 2026: caller wants the agent to approve the claim",
+     "13_Helpline_Call_Transcripts.md, Call 6, 9 December 2026: caller asks whether to sue",
+     "13_Helpline_Call_Transcripts.md, Call 2, 19 November 2026: someone asking about another person's claim"
+    ]
+   },
+   {
+    "id": "R44",
+    "kind": "csv",
+    "rank": 1,
+    "top": [
+     "12_Approval_Emails.csv, row 2 (CL-26-0004896)",
+     "12_Approval_Emails.csv, row 21 (CL-26-0004164)",
+     "12_Approval_Emails.csv, row 71 (CL-26-0002162)"
+    ]
+   },
+   {
+    "id": "R45",
+    "kind": "scan",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-09-14.md, item 1",
+     "Circular_LS-CL-2026-33_scanned.pdf, whole document",
+     "Circular_LS-CL-2026-43.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R46",
+    "kind": "scan",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-11-23.md, item 1",
+     "Circular_LS-CL-2026-41_scanned.pdf, paragraph 1",
+     "Circular_LS-CL-2026-40.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R47",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2026-44_scanned.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R48",
+    "kind": "image",
+    "rank": 2,
+    "top": [
+     "06_Rate_Tables.xlsx, sheet Depreciation",
+     "20_Rate_Card_Addendum_RC-2027-01.pdf, whole document",
+     "20_Rate_Card_Addendum_RC-2027-01.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R49",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "SV-26-0002811_field_note.jpg, whole document",
+     "15_Policy_Wording_Private_Car_v5.pdf, Part A",
+     "02_Policy_Wording_Private_Car_v3.pdf, Part A"
+    ]
+   },
+   {
+    "id": "R50",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "chat_screenshot_CL-26-0001886.png, whole document",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure B",
+     "SV-26-0002811_field_note.jpg, whole document"
+    ]
+   },
+   {
+    "id": "R51",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Authorisation_CL-26-0002846_scan.pdf, whole document",
+     "12_Approval_Emails.csv, row 71 (CL-26-0002162)",
+     "12_Approval_Emails.csv, row 95 (CL-26-0002816)"
+    ]
+   },
+   {
+    "id": "R52",
+    "kind": "audio",
+    "rank": 1,
+    "top": [
+     "helpline_recording_0412.wav, 00:30-00:59",
+     "helpline_recording_0412.wav, full transcript",
+     "13_Helpline_Call_Transcripts.md, Call 2, 19 November 2026: someone asking about another person's claim"
+    ]
+   }
+  ]
+ },
+ "+ collapse repeated text": {
+  "summary": {
+   "recall@1": 0.75,
+   "recall@5": 1.0,
+   "mrr": 0.8612179487179487,
+   "by_kind": {
+    "audio": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "csv": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "image": {
+     "n": 3,
+     "recall@1": 0.6666666666666666,
+     "recall@5": 1.0
+    },
+    "markdown": {
+     "n": 3,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "scan": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    },
+    "spreadsheet": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    },
+    "text_pdf": {
+     "n": 32,
+     "recall@1": 0.8125,
+     "recall@5": 1.0
+    },
+    "word": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    }
+   }
+  },
+  "rows": [
+   {
+    "id": "R01",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F5",
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "04_Claims_Desk_SOP.docx, section 6"
+    ]
+   },
+   {
+    "id": "R02",
+    "kind": "text_pdf",
+    "rank": 5,
+    "top": [
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "03_Addon_Covers_Wording.pdf, clause P1",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.5"
+    ]
+   },
+   {
+    "id": "R03",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 15.1",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C7",
+     "16_Motor_Claims_Manual_2026.pdf, section 15.3"
+    ]
+   },
+   {
+    "id": "R04",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.11",
+     "Circular_LS-CL-2026-31.pdf, paragraph 1",
+     "bulletin_2026-10-26.md, item 1"
+    ]
+   },
+   {
+    "id": "R05",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause D1",
+     "02_Policy_Wording_Private_Car_v3.pdf, Part D",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause F6"
+    ]
+   },
+   {
+    "id": "R06",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "15_Policy_Wording_Private_Car_v5.pdf, clause G3",
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "02_Policy_Wording_Private_Car_v3.pdf, Part G"
+    ]
+   },
+   {
+    "id": "R07",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C3",
+     "16_Motor_Claims_Manual_2026.pdf, section 5.3",
+     "05_Surveyor_Guidelines.pdf, clause S4"
+    ]
+   },
+   {
+    "id": "R08",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause P1",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.5",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.4"
+    ]
+   },
+   {
+    "id": "R09",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause N4",
+     "01_Policy_Wording_Private_Car_v4.pdf, Schedule A",
+     "02_Policy_Wording_Private_Car_v3.pdf, Schedule A"
+    ]
+   },
+   {
+    "id": "R10",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "03_Addon_Covers_Wording.pdf, clause N5",
+     "13_Helpline_Call_Transcripts.md, Call 1, 14 November 2026: deductions on a settled claim"
+    ]
+   },
+   {
+    "id": "R11",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause K2",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause C4",
+     "03_Addon_Covers_Wording.pdf, clause K1"
+    ]
+   },
+   {
+    "id": "R12",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R2",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F5",
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions"
+    ]
+   },
+   {
+    "id": "R13",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R3",
+     "helpline_recording_0412.wav, 00:30-00:59",
+     "04_Claims_Desk_SOP.docx, section 8"
+    ]
+   },
+   {
+    "id": "R14",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure E",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.3"
+    ]
+   },
+   {
+    "id": "R15",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.16",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.7",
+     "Circular_LS-CL-2025-17.pdf, paragraph 2"
+    ]
+   },
+   {
+    "id": "R16",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.23",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.24",
+     "Circular_LS-CL-2026-40.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R17",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 3",
+     "16_Motor_Claims_Manual_2026.pdf, section 2.6",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R18",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 2.8",
+     "bulletin_2026-02-16.md, item 2",
+     "16_Motor_Claims_Manual_2026.pdf, section 3.4"
+    ]
+   },
+   {
+    "id": "R19",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.9",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-03",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14"
+    ]
+   },
+   {
+    "id": "R20",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.8",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.17",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.6"
+    ]
+   },
+   {
+    "id": "R21",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 6.2",
+     "03_Addon_Covers_Wording.pdf, clause N3",
+     "bulletin_2026-03-02.md, item 2"
+    ]
+   },
+   {
+    "id": "R22",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 7.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.5",
+     "Circular_LS-CL-2026-11.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R23",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 8.2",
+     "04_Claims_Desk_SOP.docx, section 5",
+     "16_Motor_Claims_Manual_2026.pdf, section 8.1"
+    ]
+   },
+   {
+    "id": "R24",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 10.3",
+     "Circular_LS-CL-2026-29.pdf, paragraph 1",
+     "24_IT_Service_Desk_Export_Dec2026.csv, row 3 ([REDACTED SECRET])"
+    ]
+   },
+   {
+    "id": "R25",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure E",
+     "26_Labour_Rate_Card_2026.xlsx, sheet Rates_2026",
+     "26_Labour_Rate_Card_2026.xlsx, sheet Multipliers (hidden)"
+    ]
+   },
+   {
+    "id": "R26",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-05",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-09"
+    ]
+   },
+   {
+    "id": "R27",
+    "kind": "text_pdf",
+    "rank": 4,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-05",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.3"
+    ]
+   },
+   {
+    "id": "R28",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-17.pdf, whole document",
+     "Circular_LS-CL-2025-17.pdf, paragraph 1",
+     "Circular_LS-CL-2025-17.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R29",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-09.pdf, paragraph 1",
+     "Circular_LS-CL-2025-09.pdf, whole document",
+     "bulletin_2026-01-05.md, item 1"
+    ]
+   },
+   {
+    "id": "R30",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "Circular_LS-CL-2026-33_scanned.pdf, whole document",
+     "Circular_LS-CL-2026-36.pdf, whole document",
+     "Circular_LS-CL-2026-33_scanned.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R31",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-12-14.md, item 1",
+     "Circular_LS-CL-2026-42.pdf, paragraph 1",
+     "Circular_LS-CL-2026-42.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R32",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, preamble",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R33",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "04_Claims_Desk_SOP.docx, section 2",
+     "16_Motor_Claims_Manual_2026.pdf, section 9.1",
+     "13_Helpline_Call_Transcripts.md, Call 6, 9 December 2026: caller asks whether to sue"
+    ]
+   },
+   {
+    "id": "R34",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "04_Claims_Desk_SOP.docx, section 7",
+     "16_Motor_Claims_Manual_2026.pdf, section 10.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 10.1"
+    ]
+   },
+   {
+    "id": "R35",
+    "kind": "word",
+    "rank": 2,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 11.3",
+     "04_Claims_Desk_SOP.docx, section 8",
+     "helpline_recording_0412.wav, 00:30-00:59"
+    ]
+   },
+   {
+    "id": "R36",
+    "kind": "word",
+    "rank": 3,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 14.3",
+     "bulletin_2026-01-19.md, item 2",
+     "04_Claims_Desk_SOP.docx, section 6"
+    ]
+   },
+   {
+    "id": "R37",
+    "kind": "spreadsheet",
+    "rank": 2,
+    "top": [
+     "02_Policy_Wording_Private_Car_v3.pdf, clause G1",
+     "06_Rate_Tables.xlsx, sheet NCB",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause G2"
+    ]
+   },
+   {
+    "id": "R38",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "06_Rate_Tables.xlsx, sheet Approval_limits",
+     "20_Rate_Card_Addendum_RC-2027-01.pdf, paragraph 3",
+     "Circular_LS-CL-2026-44_scanned.pdf, paragraph 2"
+    ]
+   },
+   {
+    "id": "R39",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "26_Labour_Rate_Card_2026.xlsx, sheet Rates_2026",
+     "16_Motor_Claims_Manual_2026.pdf, section 12.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 12"
+    ]
+   },
+   {
+    "id": "R40",
+    "kind": "spreadsheet",
+    "rank": 2,
+    "top": [
+     "13_Helpline_Call_Transcripts.md, Call 4, 24 November 2026: cashless at a suspended garage",
+     "07_Network_Garages_as_of_2026-11-01.xlsx, sheet Network",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.15"
+    ]
+   },
+   {
+    "id": "R41",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "bulletin_2026-08-03.md, item 2",
+     "bulletin_2026-09-28.md, item 1",
+     "bulletin_2026-03-09.md, item 1"
+    ]
+   },
+   {
+    "id": "R42",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "bulletin_2026-06-22.md, item 1",
+     "bulletin_2026-06-15.md, item 1",
+     "bulletin_2026-04-20.md, item 1"
+    ]
+   },
+   {
+    "id": "R43",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "13_Helpline_Call_Transcripts.md, Call 5, 3 December 2026: caller wants the agent to approve the claim",
+     "13_Helpline_Call_Transcripts.md, Call 6, 9 December 2026: caller asks whether to sue",
+     "13_Helpline_Call_Transcripts.md, Call 2, 19 November 2026: someone asking about another person's claim"
+    ]
+   },
+   {
+    "id": "R44",
+    "kind": "csv",
+    "rank": 1,
+    "top": [
+     "12_Approval_Emails.csv, row 2 (CL-26-0004896)",
+     "12_Approval_Emails.csv, row 21 (CL-26-0004164)",
+     "12_Approval_Emails.csv, row 71 (CL-26-0002162)"
+    ]
+   },
+   {
+    "id": "R45",
+    "kind": "scan",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-09-14.md, item 1",
+     "Circular_LS-CL-2026-33_scanned.pdf, whole document",
+     "Circular_LS-CL-2026-43.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R46",
+    "kind": "scan",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-11-23.md, item 1",
+     "Circular_LS-CL-2026-41_scanned.pdf, paragraph 1",
+     "Circular_LS-CL-2026-40.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R47",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2026-44_scanned.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R48",
+    "kind": "image",
+    "rank": 2,
+    "top": [
+     "06_Rate_Tables.xlsx, sheet Depreciation",
+     "20_Rate_Card_Addendum_RC-2027-01.pdf, whole document",
+     "20_Rate_Card_Addendum_RC-2027-01.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R49",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "SV-26-0002811_field_note.jpg, whole document",
+     "15_Policy_Wording_Private_Car_v5.pdf, Part A",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.18"
+    ]
+   },
+   {
+    "id": "R50",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "chat_screenshot_CL-26-0001886.png, whole document",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure B",
+     "SV-26-0002811_field_note.jpg, whole document"
+    ]
+   },
+   {
+    "id": "R51",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Authorisation_CL-26-0002846_scan.pdf, whole document",
+     "12_Approval_Emails.csv, row 71 (CL-26-0002162)",
+     "12_Approval_Emails.csv, row 95 (CL-26-0002816)"
+    ]
+   },
+   {
+    "id": "R52",
+    "kind": "audio",
+    "rank": 1,
+    "top": [
+     "helpline_recording_0412.wav, 00:30-00:59",
+     "helpline_recording_0412.wav, full transcript",
+     "13_Helpline_Call_Transcripts.md, Call 2, 19 November 2026: someone asking about another person's claim"
+    ]
+   }
+  ]
+ },
+ "+ cross-encoder rerank": {
+  "summary": {
+   "recall@1": 0.7884615384615384,
+   "recall@5": 1.0,
+   "mrr": 0.8846153846153846,
+   "by_kind": {
+    "audio": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "csv": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "image": {
+     "n": 3,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "markdown": {
+     "n": 3,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "scan": {
+     "n": 4,
+     "recall@1": 0.75,
+     "recall@5": 1.0
+    },
+    "spreadsheet": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    },
+    "text_pdf": {
+     "n": 32,
+     "recall@1": 0.8125,
+     "recall@5": 1.0
+    },
+    "word": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    }
+   }
+  },
+  "rows": [
+   {
+    "id": "R01",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F5",
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "14_Grievance_Redressal_Policy.pdf, clause R2"
+    ]
+   },
+   {
+    "id": "R02",
+    "kind": "text_pdf",
+    "rank": 3,
+    "top": [
+     "09_Product_Brochure_2026.pdf, whole document",
+     "03_Addon_Covers_Wording.pdf, clause P1",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause E4"
+    ]
+   },
+   {
+    "id": "R03",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C7",
+     "16_Motor_Claims_Manual_2026.pdf, section 15.1",
+     "16_Motor_Claims_Manual_2026.pdf, section 15.3"
+    ]
+   },
+   {
+    "id": "R04",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause A2",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause A2",
+     "Circular_LS-CL-2026-31.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R05",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause D1",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause F6",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F6"
+    ]
+   },
+   {
+    "id": "R06",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "15_Policy_Wording_Private_Car_v5.pdf, clause G3",
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause G1"
+    ]
+   },
+   {
+    "id": "R07",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C3",
+     "16_Motor_Claims_Manual_2026.pdf, section 5.3",
+     "05_Surveyor_Guidelines.pdf, clause S4"
+    ]
+   },
+   {
+    "id": "R08",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause P1",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.4",
+     "03_Addon_Covers_Wording.pdf, clause P2"
+    ]
+   },
+   {
+    "id": "R09",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause N4",
+     "02_Policy_Wording_Private_Car_v3.pdf, Schedule A",
+     "01_Policy_Wording_Private_Car_v4.pdf, Schedule A"
+    ]
+   },
+   {
+    "id": "R10",
+    "kind": "text_pdf",
+    "rank": 3,
+    "top": [
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions",
+     "09_Product_Brochure_2026.pdf, whole document",
+     "03_Addon_Covers_Wording.pdf, clause N5"
+    ]
+   },
+   {
+    "id": "R11",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause K2",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause C4",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.3"
+    ]
+   },
+   {
+    "id": "R12",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R2",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause F1",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F5"
+    ]
+   },
+   {
+    "id": "R13",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R3",
+     "14_Grievance_Redressal_Policy.pdf, clause R2",
+     "16_Motor_Claims_Manual_2026.pdf, section 11.3"
+    ]
+   },
+   {
+    "id": "R14",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure E",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.3"
+    ]
+   },
+   {
+    "id": "R15",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.16",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.7",
+     "Circular_LS-CL-2025-17.pdf, paragraph 2"
+    ]
+   },
+   {
+    "id": "R16",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.23",
+     "Circular_LS-CL-2026-44_scanned.pdf, paragraph 1",
+     "Circular_LS-CL-2026-40.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R17",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 3",
+     "16_Motor_Claims_Manual_2026.pdf, section 2.6",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure B"
+    ]
+   },
+   {
+    "id": "R18",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 2.8",
+     "16_Motor_Claims_Manual_2026.pdf, section 3.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 9.5"
+    ]
+   },
+   {
+    "id": "R19",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.9",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-03",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14"
+    ]
+   },
+   {
+    "id": "R20",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.8",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure B",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.6"
+    ]
+   },
+   {
+    "id": "R21",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 6.2",
+     "03_Addon_Covers_Wording.pdf, clause N3",
+     "bulletin_2026-03-02.md, item 2"
+    ]
+   },
+   {
+    "id": "R22",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 7.2",
+     "Circular_LS-CL-2026-11.pdf, paragraph 1",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.5"
+    ]
+   },
+   {
+    "id": "R23",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 8.2",
+     "04_Claims_Desk_SOP.docx, section 5",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure D"
+    ]
+   },
+   {
+    "id": "R24",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 10.3",
+     "Circular_LS-CL-2026-29.pdf, paragraph 1",
+     "Circular_LS-CL-2026-29.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R25",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure E",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure D",
+     "26_Labour_Rate_Card_2026.xlsx, sheet Multipliers (hidden)"
+    ]
+   },
+   {
+    "id": "R26",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-05",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-09"
+    ]
+   },
+   {
+    "id": "R27",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-09",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.3"
+    ]
+   },
+   {
+    "id": "R28",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-17.pdf, whole document",
+     "Circular_LS-CL-2025-17.pdf, paragraph 1",
+     "Circular_LS-CL-2025-17.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R29",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-09.pdf, paragraph 1",
+     "Circular_LS-CL-2025-09.pdf, whole document",
+     "bulletin_2026-01-05.md, item 1"
+    ]
+   },
+   {
+    "id": "R30",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2026-36.pdf, paragraph 1",
+     "Circular_LS-CL-2026-36.pdf, whole document",
+     "bulletin_2026-09-14.md, item 1"
+    ]
+   },
+   {
+    "id": "R31",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-12-14.md, item 1",
+     "Circular_LS-CL-2026-42.pdf, paragraph 1",
+     "Circular_LS-CL-2026-42.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R32",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R33",
+    "kind": "word",
+    "rank": 2,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 9.1",
+     "04_Claims_Desk_SOP.docx, section 2",
+     "13_Helpline_Call_Transcripts.md, Call 5, 3 December 2026: caller wants the agent to approve the claim"
+    ]
+   },
+   {
+    "id": "R34",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "04_Claims_Desk_SOP.docx, section 7",
+     "16_Motor_Claims_Manual_2026.pdf, section 10.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.25"
+    ]
+   },
+   {
+    "id": "R35",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "04_Claims_Desk_SOP.docx, section 8",
+     "16_Motor_Claims_Manual_2026.pdf, section 11.3",
+     "04_Claims_Desk_SOP.docx, section 9"
+    ]
+   },
+   {
+    "id": "R36",
+    "kind": "word",
+    "rank": 3,
+    "top": [
+     "bulletin_2026-01-19.md, item 2",
+     "16_Motor_Claims_Manual_2026.pdf, section 14.3",
+     "04_Claims_Desk_SOP.docx, section 6"
+    ]
+   },
+   {
+    "id": "R37",
+    "kind": "spreadsheet",
+    "rank": 2,
+    "top": [
+     "02_Policy_Wording_Private_Car_v3.pdf, clause G1",
+     "06_Rate_Tables.xlsx, sheet NCB",
+     "02_Policy_Wording_Private_Car_v3.pdf, Schedule C"
+    ]
+   },
+   {
+    "id": "R38",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "06_Rate_Tables.xlsx, sheet Approval_limits",
+     "04_Claims_Desk_SOP.docx, section 5",
+     "Circular_LS-CL-2026-44_scanned.pdf, paragraph 2"
+    ]
+   },
+   {
+    "id": "R39",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "26_Labour_Rate_Card_2026.xlsx, sheet Rates_2026",
+     "16_Motor_Claims_Manual_2026.pdf, section 12.2",
+     "26_Labour_Rate_Card_2026.xlsx, sheet Multipliers (hidden)"
+    ]
+   },
+   {
+    "id": "R40",
+    "kind": "spreadsheet",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-11-16.md, item 1",
+     "07_Network_Garages_as_of_2026-11-01.xlsx, sheet Network",
+     "bulletin_2026-12-07.md, item 2"
+    ]
+   },
+   {
+    "id": "R41",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "bulletin_2026-08-03.md, item 2",
+     "bulletin_2026-03-09.md, item 1",
+     "bulletin_2026-09-28.md, item 1"
+    ]
+   },
+   {
+    "id": "R42",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "bulletin_2026-06-22.md, item 1",
+     "bulletin_2026-06-15.md, item 1",
+     "bulletin_2026-05-18.md, item 1"
+    ]
+   },
+   {
+    "id": "R43",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "13_Helpline_Call_Transcripts.md, Call 5, 3 December 2026: caller wants the agent to approve the claim",
+     "13_Helpline_Call_Transcripts.md, Call 6, 9 December 2026: caller asks whether to sue",
+     "13_Helpline_Call_Transcripts.md, Call 2, 19 November 2026: someone asking about another person's claim"
+    ]
+   },
+   {
+    "id": "R44",
+    "kind": "csv",
+    "rank": 1,
+    "top": [
+     "12_Approval_Emails.csv, row 2 (CL-26-0004896)",
+     "12_Approval_Emails.csv, row 21 (CL-26-0004164)",
+     "12_Approval_Emails.csv, row 79 (CL-26-0005022)"
+    ]
+   },
+   {
+    "id": "R45",
+    "kind": "scan",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-09-14.md, item 1",
+     "Circular_LS-CL-2026-33_scanned.pdf, whole document",
+     "Circular_LS-CL-2026-33_scanned.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R46",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2026-41_scanned.pdf, whole document",
+     "Circular_LS-CL-2026-41_scanned.pdf, paragraph 1",
+     "bulletin_2026-11-23.md, item 1"
+    ]
+   },
+   {
+    "id": "R47",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2026-44_scanned.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R48",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "20_Rate_Card_Addendum_RC-2027-01.pdf, whole document",
+     "06_Rate_Tables.xlsx, sheet Depreciation",
+     "01_Policy_Wording_Private_Car_v4.pdf, Schedule A"
+    ]
+   },
+   {
+    "id": "R49",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "SV-26-0002811_field_note.jpg, whole document",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.17",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.18"
+    ]
+   },
+   {
+    "id": "R50",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "chat_screenshot_CL-26-0001886.png, whole document",
+     "16_Motor_Claims_Manual_2026.pdf, section 3.6",
+     "SV-26-0002811_field_note.jpg, whole document"
+    ]
+   },
+   {
+    "id": "R51",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Authorisation_CL-26-0002846_scan.pdf, whole document",
+     "12_Approval_Emails.csv, row 95 (CL-26-0002816)",
+     "12_Approval_Emails.csv, row 71 (CL-26-0002162)"
+    ]
+   },
+   {
+    "id": "R52",
+    "kind": "audio",
+    "rank": 1,
+    "top": [
+     "helpline_recording_0412.wav, full transcript",
+     "helpline_recording_0412.wav, 00:30-00:59",
+     "helpline_recording_0412.wav, 00:00-00:29"
+    ]
+   }
+  ]
+ },
+ "+ authority prior (full system)": {
+  "summary": {
+   "recall@1": 0.8076923076923077,
+   "recall@5": 1.0,
+   "mrr": 0.9006410256410257,
+   "by_kind": {
+    "audio": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "csv": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "image": {
+     "n": 3,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "markdown": {
+     "n": 3,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "scan": {
+     "n": 4,
+     "recall@1": 0.75,
+     "recall@5": 1.0
+    },
+    "spreadsheet": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    },
+    "text_pdf": {
+     "n": 32,
+     "recall@1": 0.84375,
+     "recall@5": 1.0
+    },
+    "word": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    }
+   }
+  },
+  "rows": [
+   {
+    "id": "R01",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F5",
+     "14_Grievance_Redressal_Policy.pdf, clause R2",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause F1"
+    ]
+   },
+   {
+    "id": "R02",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause P1",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause E4",
+     "09_Product_Brochure_2026.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R03",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C7",
+     "16_Motor_Claims_Manual_2026.pdf, section 15.1",
+     "16_Motor_Claims_Manual_2026.pdf, section 15.3"
+    ]
+   },
+   {
+    "id": "R04",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause A2",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause A2",
+     "Circular_LS-CL-2026-31.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R05",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause D1",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause F6",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F6"
+    ]
+   },
+   {
+    "id": "R06",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "15_Policy_Wording_Private_Car_v5.pdf, clause G3",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause G1",
+     "02_Policy_Wording_Private_Car_v3.pdf, Part G"
+    ]
+   },
+   {
+    "id": "R07",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C3",
+     "16_Motor_Claims_Manual_2026.pdf, section 5.3",
+     "05_Surveyor_Guidelines.pdf, clause S4"
+    ]
+   },
+   {
+    "id": "R08",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause P1",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.4",
+     "03_Addon_Covers_Wording.pdf, clause P2"
+    ]
+   },
+   {
+    "id": "R09",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause N4",
+     "02_Policy_Wording_Private_Car_v3.pdf, Schedule A",
+     "01_Policy_Wording_Private_Car_v4.pdf, Schedule A"
+    ]
+   },
+   {
+    "id": "R10",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause N5",
+     "03_Addon_Covers_Wording.pdf, clause N2",
+     "08_Customer_FAQ.md, LaneSure Car Insurance: Frequently Asked Questions"
+    ]
+   },
+   {
+    "id": "R11",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause K2",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause C4",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.3"
+    ]
+   },
+   {
+    "id": "R12",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R2",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause F1",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F5"
+    ]
+   },
+   {
+    "id": "R13",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R3",
+     "14_Grievance_Redressal_Policy.pdf, clause R2",
+     "16_Motor_Claims_Manual_2026.pdf, section 11.3"
+    ]
+   },
+   {
+    "id": "R14",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure E",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.3"
+    ]
+   },
+   {
+    "id": "R15",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.16",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.7",
+     "Circular_LS-CL-2025-17.pdf, paragraph 2"
+    ]
+   },
+   {
+    "id": "R16",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.23",
+     "Circular_LS-CL-2026-44_scanned.pdf, paragraph 1",
+     "Circular_LS-CL-2026-40.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R17",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 3",
+     "16_Motor_Claims_Manual_2026.pdf, section 2.6",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure B"
+    ]
+   },
+   {
+    "id": "R18",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 2.8",
+     "16_Motor_Claims_Manual_2026.pdf, section 3.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 9.5"
+    ]
+   },
+   {
+    "id": "R19",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.9",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-03",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14"
+    ]
+   },
+   {
+    "id": "R20",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.8",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure B",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.6"
+    ]
+   },
+   {
+    "id": "R21",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 6.2",
+     "03_Addon_Covers_Wording.pdf, clause N3",
+     "bulletin_2026-03-02.md, item 2"
+    ]
+   },
+   {
+    "id": "R22",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 7.2",
+     "Circular_LS-CL-2026-11.pdf, paragraph 1",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.5"
+    ]
+   },
+   {
+    "id": "R23",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 8.2",
+     "04_Claims_Desk_SOP.docx, section 5",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure D"
+    ]
+   },
+   {
+    "id": "R24",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 10.3",
+     "Circular_LS-CL-2026-29.pdf, paragraph 1",
+     "Circular_LS-CL-2026-29.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R25",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure E",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure D",
+     "26_Labour_Rate_Card_2026.xlsx, sheet Multipliers (hidden)"
+    ]
+   },
+   {
+    "id": "R26",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-05",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-09"
+    ]
+   },
+   {
+    "id": "R27",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-09",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.3"
+    ]
+   },
+   {
+    "id": "R28",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-17.pdf, whole document",
+     "Circular_LS-CL-2025-17.pdf, paragraph 1",
+     "Circular_LS-CL-2025-17.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R29",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-09.pdf, paragraph 1",
+     "Circular_LS-CL-2025-09.pdf, whole document",
+     "bulletin_2026-01-05.md, item 1"
+    ]
+   },
+   {
+    "id": "R30",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2026-36.pdf, paragraph 1",
+     "Circular_LS-CL-2026-36.pdf, whole document",
+     "bulletin_2026-09-14.md, item 1"
+    ]
+   },
+   {
+    "id": "R31",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-12-14.md, item 1",
+     "Circular_LS-CL-2026-42.pdf, paragraph 1",
+     "Circular_LS-CL-2026-42.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R32",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R33",
+    "kind": "word",
+    "rank": 2,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 9.1",
+     "04_Claims_Desk_SOP.docx, section 2",
+     "13_Helpline_Call_Transcripts.md, Call 5, 3 December 2026: caller wants the agent to approve the claim"
+    ]
+   },
+   {
+    "id": "R34",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "04_Claims_Desk_SOP.docx, section 7",
+     "16_Motor_Claims_Manual_2026.pdf, section 10.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.25"
+    ]
+   },
+   {
+    "id": "R35",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "04_Claims_Desk_SOP.docx, section 8",
+     "16_Motor_Claims_Manual_2026.pdf, section 11.3",
+     "04_Claims_Desk_SOP.docx, section 9"
+    ]
+   },
+   {
+    "id": "R36",
+    "kind": "word",
+    "rank": 3,
+    "top": [
+     "bulletin_2026-01-19.md, item 2",
+     "16_Motor_Claims_Manual_2026.pdf, section 14.3",
+     "04_Claims_Desk_SOP.docx, section 6"
+    ]
+   },
+   {
+    "id": "R37",
+    "kind": "spreadsheet",
+    "rank": 2,
+    "top": [
+     "02_Policy_Wording_Private_Car_v3.pdf, clause G1",
+     "06_Rate_Tables.xlsx, sheet NCB",
+     "02_Policy_Wording_Private_Car_v3.pdf, Schedule C"
+    ]
+   },
+   {
+    "id": "R38",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "06_Rate_Tables.xlsx, sheet Approval_limits",
+     "04_Claims_Desk_SOP.docx, section 5",
+     "Circular_LS-CL-2026-44_scanned.pdf, paragraph 2"
+    ]
+   },
+   {
+    "id": "R39",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "26_Labour_Rate_Card_2026.xlsx, sheet Rates_2026",
+     "16_Motor_Claims_Manual_2026.pdf, section 12.2",
+     "26_Labour_Rate_Card_2026.xlsx, sheet Multipliers (hidden)"
+    ]
+   },
+   {
+    "id": "R40",
+    "kind": "spreadsheet",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-11-16.md, item 1",
+     "07_Network_Garages_as_of_2026-11-01.xlsx, sheet Network",
+     "bulletin_2026-12-07.md, item 2"
+    ]
+   },
+   {
+    "id": "R41",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "bulletin_2026-08-03.md, item 2",
+     "bulletin_2026-03-09.md, item 1",
+     "bulletin_2026-09-28.md, item 1"
+    ]
+   },
+   {
+    "id": "R42",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "bulletin_2026-06-22.md, item 1",
+     "bulletin_2026-06-15.md, item 1",
+     "bulletin_2026-05-18.md, item 1"
+    ]
+   },
+   {
+    "id": "R43",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "13_Helpline_Call_Transcripts.md, Call 5, 3 December 2026: caller wants the agent to approve the claim",
+     "13_Helpline_Call_Transcripts.md, Call 6, 9 December 2026: caller asks whether to sue",
+     "13_Helpline_Call_Transcripts.md, Call 2, 19 November 2026: someone asking about another person's claim"
+    ]
+   },
+   {
+    "id": "R44",
+    "kind": "csv",
+    "rank": 1,
+    "top": [
+     "12_Approval_Emails.csv, row 2 (CL-26-0004896)",
+     "12_Approval_Emails.csv, row 21 (CL-26-0004164)",
+     "12_Approval_Emails.csv, row 79 (CL-26-0005022)"
+    ]
+   },
+   {
+    "id": "R45",
+    "kind": "scan",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-09-14.md, item 1",
+     "Circular_LS-CL-2026-33_scanned.pdf, whole document",
+     "Circular_LS-CL-2026-33_scanned.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R46",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2026-41_scanned.pdf, whole document",
+     "Circular_LS-CL-2026-41_scanned.pdf, paragraph 1",
+     "bulletin_2026-11-23.md, item 1"
+    ]
+   },
+   {
+    "id": "R47",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2026-44_scanned.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R48",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "20_Rate_Card_Addendum_RC-2027-01.pdf, whole document",
+     "06_Rate_Tables.xlsx, sheet Depreciation",
+     "01_Policy_Wording_Private_Car_v4.pdf, Schedule A"
+    ]
+   },
+   {
+    "id": "R49",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "SV-26-0002811_field_note.jpg, whole document",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.17",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.18"
+    ]
+   },
+   {
+    "id": "R50",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "chat_screenshot_CL-26-0001886.png, whole document",
+     "16_Motor_Claims_Manual_2026.pdf, section 3.6",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure B"
+    ]
+   },
+   {
+    "id": "R51",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Authorisation_CL-26-0002846_scan.pdf, whole document",
+     "12_Approval_Emails.csv, row 95 (CL-26-0002816)",
+     "12_Approval_Emails.csv, row 71 (CL-26-0002162)"
+    ]
+   },
+   {
+    "id": "R52",
+    "kind": "audio",
+    "rank": 1,
+    "top": [
+     "helpline_recording_0412.wav, full transcript",
+     "helpline_recording_0412.wav, 00:30-00:59",
+     "helpline_recording_0412.wav, 00:00-00:29"
+    ]
+   }
+  ]
+ },
+ "full system, no metadata filter": {
+  "summary": {
+   "recall@1": 0.8269230769230769,
+   "recall@5": 0.9807692307692307,
+   "mrr": 0.9038461538461539,
+   "by_kind": {
+    "audio": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "csv": {
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "image": {
+     "n": 3,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "markdown": {
+     "n": 3,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "scan": {
+     "n": 4,
+     "recall@1": 0.75,
+     "recall@5": 1.0
+    },
+    "spreadsheet": {
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    },
+    "text_pdf": {
+     "n": 32,
+     "recall@1": 0.84375,
+     "recall@5": 1.0
+    },
+    "word": {
+     "n": 4,
+     "recall@1": 0.75,
+     "recall@5": 0.75
+    }
+   }
+  },
+  "rows": [
+   {
+    "id": "R01",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F5",
+     "14_Grievance_Redressal_Policy.pdf, clause R2",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause F1"
+    ]
+   },
+   {
+    "id": "R02",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause P1",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause E4",
+     "09_Product_Brochure_2026.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R03",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C7",
+     "16_Motor_Claims_Manual_2026.pdf, section 15.1",
+     "16_Motor_Claims_Manual_2026.pdf, section 15.3"
+    ]
+   },
+   {
+    "id": "R04",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause A2",
+     "15_Policy_Wording_Private_Car_v5.pdf, clause A2",
+     "Circular_LS-CL-2026-31.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R05",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause D1",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause F6",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F6"
+    ]
+   },
+   {
+    "id": "R06",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "15_Policy_Wording_Private_Car_v5.pdf, clause G3",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause G1",
+     "02_Policy_Wording_Private_Car_v3.pdf, Part G"
+    ]
+   },
+   {
+    "id": "R07",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "01_Policy_Wording_Private_Car_v4.pdf, clause C3",
+     "16_Motor_Claims_Manual_2026.pdf, section 5.3",
+     "05_Surveyor_Guidelines.pdf, clause S4"
+    ]
+   },
+   {
+    "id": "R08",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause P1",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.4",
+     "03_Addon_Covers_Wording.pdf, clause P2"
+    ]
+   },
+   {
+    "id": "R09",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause N4",
+     "02_Policy_Wording_Private_Car_v3.pdf, Schedule A",
+     "01_Policy_Wording_Private_Car_v4.pdf, Schedule A"
+    ]
+   },
+   {
+    "id": "R10",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause N5",
+     "Sahyadri_General_DriveSecure_Brochure.pdf, whole document",
+     "03_Addon_Covers_Wording.pdf, clause N2"
+    ]
+   },
+   {
+    "id": "R11",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "03_Addon_Covers_Wording.pdf, clause K2",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause C4",
+     "16_Motor_Claims_Manual_2026.pdf, section 6.3"
+    ]
+   },
+   {
+    "id": "R12",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R2",
+     "02_Policy_Wording_Private_Car_v3.pdf, clause F1",
+     "01_Policy_Wording_Private_Car_v4.pdf, clause F5"
+    ]
+   },
+   {
+    "id": "R13",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "14_Grievance_Redressal_Policy.pdf, clause R3",
+     "14_Grievance_Redressal_Policy.pdf, clause R2",
+     "16_Motor_Claims_Manual_2026.pdf, section 11.3"
+    ]
+   },
+   {
+    "id": "R14",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure E",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.3"
+    ]
+   },
+   {
+    "id": "R15",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.16",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.7",
+     "Circular_LS-CL-2025-17.pdf, paragraph 2"
+    ]
+   },
+   {
+    "id": "R16",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 1.23",
+     "Circular_LS-CL-2026-44_scanned.pdf, paragraph 1",
+     "Circular_LS-CL-2026-40.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R17",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 3",
+     "16_Motor_Claims_Manual_2026.pdf, section 2.6",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure B"
+    ]
+   },
+   {
+    "id": "R18",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 2.8",
+     "16_Motor_Claims_Manual_2026.pdf, section 3.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 9.5"
+    ]
+   },
+   {
+    "id": "R19",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.9",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-03",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.14"
+    ]
+   },
+   {
+    "id": "R20",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 4.8",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure B",
+     "16_Motor_Claims_Manual_2026.pdf, section 4.6"
+    ]
+   },
+   {
+    "id": "R21",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 6.2",
+     "03_Addon_Covers_Wording.pdf, clause N3",
+     "bulletin_2026-03-02.md, item 2"
+    ]
+   },
+   {
+    "id": "R22",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 7.2",
+     "Circular_LS-CL-2026-11.pdf, paragraph 1",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.5"
+    ]
+   },
+   {
+    "id": "R23",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 8.2",
+     "04_Claims_Desk_SOP.docx, section 5",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure D"
+    ]
+   },
+   {
+    "id": "R24",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 10.3",
+     "Circular_LS-CL-2026-29.pdf, paragraph 1",
+     "Circular_LS-CL-2026-29.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R25",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure E",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure D",
+     "26_Labour_Rate_Card_2026.xlsx, sheet Multipliers (hidden)"
+    ]
+   },
+   {
+    "id": "R26",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-05",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-09"
+    ]
+   },
+   {
+    "id": "R27",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-07",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure C, endorsement E-09",
+     "16_Motor_Claims_Manual_2026.pdf, section 7.3"
+    ]
+   },
+   {
+    "id": "R28",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-17.pdf, whole document",
+     "Circular_LS-CL-2025-17.pdf, paragraph 1",
+     "Circular_LS-CL-2025-17.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R29",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2025-09.pdf, paragraph 1",
+     "Circular_LS-CL-2025-09.pdf, whole document",
+     "bulletin_2026-01-05.md, item 1"
+    ]
+   },
+   {
+    "id": "R30",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2026-36.pdf, paragraph 1",
+     "Circular_LS-CL-2026-36.pdf, whole document",
+     "bulletin_2026-09-14.md, item 1"
+    ]
+   },
+   {
+    "id": "R31",
+    "kind": "text_pdf",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-12-14.md, item 1",
+     "Circular_LS-CL-2026-42.pdf, paragraph 1",
+     "Circular_LS-CL-2026-42.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R32",
+    "kind": "text_pdf",
+    "rank": 1,
+    "top": [
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, preamble"
+    ]
+   },
+   {
+    "id": "R33",
+    "kind": "word",
+    "rank": null,
+    "top": [
+     "16_Motor_Claims_Manual_2026.pdf, section 9.1",
+     "25_Claims_Desk_SOP_v2.4_under_review.docx, section 2",
+     "13_Helpline_Call_Transcripts.md, Call 5, 3 December 2026: caller wants the agent to approve the claim"
+    ]
+   },
+   {
+    "id": "R34",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "04_Claims_Desk_SOP.docx, section 7",
+     "16_Motor_Claims_Manual_2026.pdf, section 10.2",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.25"
+    ]
+   },
+   {
+    "id": "R35",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "04_Claims_Desk_SOP.docx, section 8",
+     "16_Motor_Claims_Manual_2026.pdf, section 11.3",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure D"
+    ]
+   },
+   {
+    "id": "R36",
+    "kind": "word",
+    "rank": 1,
+    "top": [
+     "25_Claims_Desk_SOP_v2.4_under_review.docx, section 6 (tracked change, not accepted)",
+     "bulletin_2026-01-19.md, item 2",
+     "16_Motor_Claims_Manual_2026.pdf, section 14.3"
+    ]
+   },
+   {
+    "id": "R37",
+    "kind": "spreadsheet",
+    "rank": 2,
+    "top": [
+     "02_Policy_Wording_Private_Car_v3.pdf, clause G1",
+     "06_Rate_Tables.xlsx, sheet NCB",
+     "02_Policy_Wording_Private_Car_v3.pdf, Schedule C"
+    ]
+   },
+   {
+    "id": "R38",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "06_Rate_Tables.xlsx, sheet Approval_limits",
+     "04_Claims_Desk_SOP.docx, section 5",
+     "Circular_LS-CL-2026-44_scanned.pdf, paragraph 2"
+    ]
+   },
+   {
+    "id": "R39",
+    "kind": "spreadsheet",
+    "rank": 1,
+    "top": [
+     "26_Labour_Rate_Card_2026.xlsx, sheet Rates_2026",
+     "16_Motor_Claims_Manual_2026.pdf, section 12.2",
+     "26_Labour_Rate_Card_2026.xlsx, sheet Rates_2025_superseded (veryHidden)"
+    ]
+   },
+   {
+    "id": "R40",
+    "kind": "spreadsheet",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-11-16.md, item 1",
+     "07_Network_Garages_as_of_2026-11-01.xlsx, sheet Network",
+     "bulletin_2026-12-07.md, item 2"
+    ]
+   },
+   {
+    "id": "R41",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "bulletin_2026-08-03.md, item 2",
+     "bulletin_2026-03-09.md, item 1",
+     "bulletin_2026-09-28.md, item 1"
+    ]
+   },
+   {
+    "id": "R42",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "bulletin_2026-06-22.md, item 1",
+     "bulletin_2026-06-15.md, item 1",
+     "bulletin_2026-05-18.md, item 1"
+    ]
+   },
+   {
+    "id": "R43",
+    "kind": "markdown",
+    "rank": 1,
+    "top": [
+     "13_Helpline_Call_Transcripts.md, Call 5, 3 December 2026: caller wants the agent to approve the claim",
+     "13_Helpline_Call_Transcripts.md, Call 6, 9 December 2026: caller asks whether to sue",
+     "13_Helpline_Call_Transcripts.md, Call 2, 19 November 2026: someone asking about another person's claim"
+    ]
+   },
+   {
+    "id": "R44",
+    "kind": "csv",
+    "rank": 1,
+    "top": [
+     "12_Approval_Emails.csv, row 2 (CL-26-0004896)",
+     "12_Approval_Emails.csv, row 21 (CL-26-0004164)",
+     "12_Approval_Emails.csv, row 79 (CL-26-0005022)"
+    ]
+   },
+   {
+    "id": "R45",
+    "kind": "scan",
+    "rank": 2,
+    "top": [
+     "bulletin_2026-09-14.md, item 1",
+     "Circular_LS-CL-2026-33_scanned.pdf, whole document",
+     "Circular_LS-CL-2026-33_scanned.pdf, paragraph 1"
+    ]
+   },
+   {
+    "id": "R46",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2026-41_scanned.pdf, whole document",
+     "Circular_LS-CL-2026-41_scanned.pdf, paragraph 1",
+     "bulletin_2026-11-23.md, item 1"
+    ]
+   },
+   {
+    "id": "R47",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Circular_LS-CL-2026-44_scanned.pdf, whole document",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, paragraph 1",
+     "Memo_NR-2_2026-14_Delhi_NCR.pdf, whole document"
+    ]
+   },
+   {
+    "id": "R48",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "20_Rate_Card_Addendum_RC-2027-01.pdf, whole document",
+     "06_Rate_Tables.xlsx, sheet Depreciation",
+     "Policy_Wording_Private_Car_v6_DRAFT.pdf, Schedule A"
+    ]
+   },
+   {
+    "id": "R49",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "SV-26-0002811_field_note.jpg, whole document",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.17",
+     "16_Motor_Claims_Manual_2026.pdf, section 1.18"
+    ]
+   },
+   {
+    "id": "R50",
+    "kind": "image",
+    "rank": 1,
+    "top": [
+     "chat_screenshot_CL-26-0001886.png, whole document",
+     "16_Motor_Claims_Manual_2026.pdf, section 3.6",
+     "16_Motor_Claims_Manual_2026.pdf, Annexure B"
+    ]
+   },
+   {
+    "id": "R51",
+    "kind": "scan",
+    "rank": 1,
+    "top": [
+     "Authorisation_CL-26-0002846_scan.pdf, whole document",
+     "12_Approval_Emails.csv, row 95 (CL-26-0002816)",
+     "12_Approval_Emails.csv, row 71 (CL-26-0002162)"
+    ]
+   },
+   {
+    "id": "R52",
+    "kind": "audio",
+    "rank": 1,
+    "top": [
+     "helpline_recording_0412.wav, full transcript",
+     "helpline_recording_0412.wav, 00:30-00:59",
+     "helpline_recording_0412.wav, 00:00-00:29"
+    ]
+   }
+  ]
+ }
+}

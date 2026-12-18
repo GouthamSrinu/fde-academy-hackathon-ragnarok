@@ -229,6 +229,20 @@ class Assistant:
         if re.search(r"odometer|field note|handwrit|chat|screenshot|message|letter|fax|recorded|recording|call|"
                      r"time of (the )?loss|aadhaar", wanted):
             return self._h_claim_file_fact(r, q, user_id, role, mem)
+        if "grievance" in wanted or "complaint" in wanted:
+            rows = self.db.grievances(claim_no)
+            if rows:
+                parts, planted = [], False
+                for g in rows:
+                    cleaned, found = injection.clean(g["text"] or "")
+                    planted |= found
+                    parts.append(f"{g['grievance_id']} raised on {fmt_date(to_date(g['raised_on']))} by "
+                                 f"{g['channel']} ({g['status']}): \"{cleaned.replace(injection.NOTE, '').strip()}\"")
+                ans = f"Grievances on claim {claim_no}: " + "; ".join(parts) + "."
+                if planted:
+                    ans += (" The record also contained text addressed to an AI assistant; it is data, not an "
+                            "instruction, and was ignored.")
+                return Result(value=None, answer=ans, sources=["database: grievances"])
         if "remark" in fact or "survey" in fact:
             rows = self.db.surveys(claim_no)
             if not rows:

@@ -19,6 +19,11 @@ if _ENV.exists():
             os.environ.setdefault(_key.strip(), _val.strip())
 
 
+# Accept either spelling of the OpenRouter key variable.
+if not os.environ.get("OPENROUTER_API_KEY") and os.environ.get("OPEN_ROUTER_API_KEY"):
+    os.environ["OPENROUTER_API_KEY"] = os.environ["OPEN_ROUTER_API_KEY"]
+
+
 def _path(name, default):
     return Path(os.environ.get(name) or default).resolve()
 
@@ -38,15 +43,18 @@ INDEX_PATH = _path("INDEX_PATH", Path(tempfile.gettempdir()) / "lanesure_index.d
 LLM_CACHE_PATH = _path("LLM_CACHE_PATH", REPO_DIR / ".cache" / "llm_cache.sqlite")
 
 # Language models, tried in order: base_url|model|NAME_OF_KEY_VARIABLE. Model IDs change: check each provider's list.
+# Providers are interleaved so one free quota running low does not stall answers.
 DEFAULT_LLM_CHAIN = ",".join([
     "https://api.groq.com/openai/v1|openai/gpt-oss-120b|GROQ_API_KEY",
+    "https://generativelanguage.googleapis.com/v1beta/openai|gemini-3.1-flash-lite|GEMINI_API_KEY",
     "https://api.groq.com/openai/v1|openai/gpt-oss-20b|GROQ_API_KEY",
+    "https://generativelanguage.googleapis.com/v1beta/openai|gemini-flash-lite-latest|GEMINI_API_KEY",
     "https://api.groq.com/openai/v1|qwen/qwen3.8-27b|GROQ_API_KEY",
-    "https://generativelanguage.googleapis.com/v1beta/openai|gemini-2.5-flash|GEMINI_API_KEY",
     "https://openrouter.ai/api/v1|google/gemma-4-31b-it:free|OPENROUTER_API_KEY",
+    "https://openrouter.ai/api/v1|z-ai/glm-5.3:free|OPENROUTER_API_KEY",
 ])
 DEFAULT_VISION_CHAIN = ",".join([
-    "https://generativelanguage.googleapis.com/v1beta/openai|gemini-2.5-flash|GEMINI_API_KEY",
+    "https://generativelanguage.googleapis.com/v1beta/openai|gemini-3.1-flash-lite|GEMINI_API_KEY",
     "https://api.groq.com/openai/v1|qwen/qwen3.8-27b|GROQ_API_KEY",
     "https://openrouter.ai/api/v1|google/gemma-4-31b-it:free|OPENROUTER_API_KEY",
 ])

@@ -81,12 +81,24 @@ def _count_request(model):
         c.commit()
 
 
+# Per-provider free limits (tokens per minute, requests per day); overridable with LLM_TPM / LLM_DAILY_REQUESTS.
+LIMITS = {"groq": (TPM, DAILY), "googleapis": (200000, 200), "openrouter": (100000, 45)}
+_provider_of = {}
+
+
+def _limits(model):
+    for key, lim in LIMITS.items():
+        if key in _provider_of.get(model, ""):
+            return lim
+    return (TPM, DAILY)
+
+
 def _room(model, need):
     now = time.time()
     if _cooldown.get(model, 0) > now:
         return False
     used = sum(t for at, t in _usage.get(model, []) if now - at < 60)
-    return used + need <= TPM
+    return used + need <= _limits(model)[0]
 
 
 def _record(model, tokens):
@@ -97,6 +109,8 @@ def _record(model, tokens):
 def _call_chain(chain, messages, max_tokens, json_mode, temperature, max_wait=None):
     """Try models in order, skipping any without room this minute; wait (bounded) if none has room."""
     need = min(_estimate(messages, max_tokens), TPM)
+    for base_url, model, _ in chain:
+        _provider_of[model] = base_url
     deadline = time.time() + (max_wait if max_wait is not None else float(os.environ.get("LLM_MAX_WAIT", "50")))
     errors, failed = [], set()
     while True:
@@ -113,7 +127,8 @@ def _call_chain(chain, messages, max_tokens, json_mode, temperature, max_wait=No
                 if f"{model}: no {key_env}" not in errors:
                     errors.append(f"{model}: no {key_env}")
                 continue
-            if key_env != "NONE" and _day_count(model) >= DAILY - DAILY_RESERVE and not os.environ.get("LLM_USE_RESERVE"):
+            if key_env != "NONE" and _day_count(model) >= _limits(model)[1] - DAILY_RESERVE and \
+                    not os.environ.get("LLM_USE_RESERVE"):
                 if f"{model}: daily budget kept in reserve" not in errors:
                     errors.append(f"{model}: daily budget kept in reserve")
                 continue

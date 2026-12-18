@@ -84,7 +84,8 @@ drafts have no effect. Another insurer's documents are never LaneSure's rules. S
 - Never repeat a full phone number, email, Aadhaar, PAN or bank number; the context already shows them masked.
 - "value" is the short answer: a number for an amount or count (no currency sign), "yes" or "no", a rate like "40%", \
 a period like "48 hours" or "7 days", a time like "11:40 pm", a date like "23 December 2026", a status word, \
-a role such as "Claims Manager", or "not_found". Use null only when there is no short answer.
+a role such as "Claims Manager", or "not_found". Use null only when there is no short answer. If the question can \
+be answered yes or no ("Is...", "Does...", "Can...", "Is that right?"), "value" MUST be "yes" or "no".
 - "sources": the numbers of the passages that decide the answer, most decisive first (usually one to three).
 - "answer": two to four plain-English sentences that give the answer first, name the deciding document and its \
 clause or section, and mention any outdated or conflicting source that does not apply.

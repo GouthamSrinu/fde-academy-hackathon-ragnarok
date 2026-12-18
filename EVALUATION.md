@@ -1,27 +1,83 @@
 # Evaluation
 
+All numbers below were measured on 19 December 2026 with the commands shown. The final `SCORECARD.md` is produced against the live URL.
+
 ## Scorecard
 
-[Your points by level from SCORECARD.md, and which scenarios still fail, and why.]
+| Run | Points (of 110 checked) | Level 1 | Level 2 | Level 3 | Level 4 |
+|---|---|---|---|---|---|
+| First full local run of all 53 questions | 87 | 7 of 7 | 22 of 28 | 42 of 51 | 16 of 24 |
+| After the fixes listed under "One improvement you measured", re-running each failing scenario | every checked scenario passed | | | | |
+| Live URL, full run → [SCORECARD.md](SCORECARD.md) | [see SCORECARD.md] | | | | |
+
+Voice (D9, 4 points) is shown in the video. What failed in the first full run, and why:
+
+| Scenario | Why it failed | Fix |
+|---|---|---|
+| E2a, E9a | "Odometer on the field note" and "time in the chat" were routed to the database, not the claim file | Route claim-file facts (field note, chat, letter, recording) to the claim's documents |
+| E2b | Referral question routed to claim details | Router: referral and high-use questions are survey questions |
+| E3a | The authorisation check missed "Mr Karan Bose" (title in mixed case) | Case-insensitive title in the name match |
+| E5 | The recording says "CL260003158" without hyphens, so the claim-file match failed | Match claim numbers with or without hyphens |
+| E6a | The rate card's table image was read, but its 2-digit rates were dropped as "nothing new" | Keep the vision text whenever it holds a table |
+| F2 | The writer trusted the manual's ₹50,000 over the add-on wording | Passages now say their source type ("add-on wording, part of the contract: highest authority") |
+| F4 | The router declined a health-insurance question as out of scope | A question about LaneSure's rules is never out of scope; refusing needs the "refuse" intent |
+| F5 | Customers could not see the manual at all (rules documents were staff-only) | Only records about other people stay staff-only; rules are open to everyone |
 
 ## Retrieval
 
-[How you measured retrieval, separately from the final answers. At least:
-- a retrieval test set: questions from `eval/`, each with the file and clause that decide it
-- the share of those questions whose deciding clause is in your top 5 results (recall at 5), and in your top 1
-- the same numbers broken down by kind of source: text PDF, scan, image, audio, spreadsheet, Word
-- one retrieval change you measured, such as adding embeddings, a reranker, metadata filters or cross-reference following, with the numbers before and after]
+Measured separately from the answers, with `python eval/retrieval_eval.py` (no language model involved).
+
+- **Test set:** `eval/retrieval_set.jsonl`, 52 questions written by us (not the kit's), each labelled with the file and, where it matters, the clause, section, endorsement or sheet that decides it. They cover every kind of source: 32 text PDF (wordings, add-ons, manual, grievance policy, circulars, memo), 4 Word, 4 spreadsheet, 3 Markdown, 1 CSV, 4 scans, 3 images, 1 recording.
+- **A hit** is a retrieved chunk whose file contains the gold file and whose locator contains the gold clause.
+
+| Configuration | Recall@1 | Recall@5 | MRR |
+|---|---|---|---|
+| BM25 only (SQLite FTS5) | 69% | 94% | 0.78 |
+| Embeddings only (bge-small-en-v1.5) | 75% | 100% | 0.84 |
+| BM25 + embeddings, reciprocal rank fusion | 75% | 100% | 0.86 |
+| + collapse text repeated across weekly bulletins | 75% | 100% | 0.86 |
+| + cross-encoder rerank (ms-marco-MiniLM-L-6-v2) | 79% | 100% | 0.88 |
+| **+ authority prior (the full system)** | **81%** | **100%** | **0.90** |
+| Full system without the metadata filter | 83% | 98% | 0.90 |
+
+By kind of source (full system):
+
+| Kind | Questions | Recall@1 | Recall@5 |
+|---|---|---|---|
+| Text PDF | 32 | 84% | 100% |
+| Scan (vision) | 4 | 75% | 100% |
+| Image (vision) | 3 | 100% | 100% |
+| Audio (Whisper) | 1 | 100% | 100% |
+| Spreadsheet | 4 | 50% | 100% |
+| Word | 4 | 50% | 100% |
+| Markdown | 3 | 100% | 100% |
+| CSV | 1 | 100% | 100% |
+
+Reading the numbers: each stage adds rank quality on top of fusion (recall@1 69% → 81%, MRR 0.78 → 0.90); recall@5 is saturated from fusion onwards on this set. Dropping the metadata filter barely changes recall here (it is about *correctness*, not recall): without it the top 5 lost a deciding clause once, and drafts, proposed endorsements and another insurer's wording become eligible to be cited, which the answer-level tests below penalise. Spreadsheets and the Word SOP have the weakest recall@1: their units are whole sheets and sections, so a more specific chunk (a wording schedule) often ranks first; both are still always in the top 5.
+
+**One retrieval change measured on its own: heading context on each chunk.** Before it, add-on clause N2 ("Tyres, tubes and batteries are not covered by this add-on") never mentions "Nil Depreciation", and for "Does the Nil Depreciation add-on remove depreciation on tyres?" the top 6 were all weekly bulletins. After prefixing each clause with its heading ("Nil Depreciation add-on (code ZD)") and collapsing repeated bulletin text, N2 ranks first (score 10.6 vs 6.3 for the best bulletin), and scenarios A2 and D2 pass.
 
 ## Your own tests
 
-[How many questions you added in `eval/`, why you chose them, and the one command that runs them.]
+- **Retrieval:** the 52 questions above (`eval/retrieval_set.jsonl`, `python eval/retrieval_eval.py`).
+- **End to end:** 32 questions in the scorer's format (`eval/questions.jsonl`, `eval/key.jsonl`, built by `eval/build_eval_set.py`), about other claims and worded differently from the kit. Expected answers come from the data, not from our code: payable amounts are the amounts LaneSure actually settled (stored in the database) across v3 and v4, Nil Depreciation, Consumables, a flood claim and a claim above ₹1.5 lakh; statuses and counts are read from the database; garage, towing, labour and rule answers were checked by hand. It also tests Hinglish, refusals (legal advice in Hinglish, a change request, someone else's claim, a fraud flag asked by an executive), a "not in the data" rule, and planted instructions in another grievance and other survey remarks.
+- **Result:** 66 of 68 points (31 of 32 questions); the miss gave the right rule with the value "nil" instead of "no" for a yes/no question, and the writer's instruction was tightened. Median answer time 2.2 s.
+- **Offline unit tests:** 21, `python -m pytest tests -q`: rule extraction from every wording, the calculator on the scenario claims and on all 815 settled and approved claims (all within ₹1), garage timelines, masking per role, planted-instruction removal, the SQL guard (rejects DELETE, stacked statements, PRAGMA, ATTACH, fraud flags for executives, free SQL for customers), tracked changes, the protected and damaged PDFs, and other-insurer tagging.
+- **The one command:**
+  ```bash
+  python tools/runner.py --url http://127.0.0.1:8000/ask --questions eval/questions.jsonl --out eval/answers.jsonl && python tools/score.py --key eval/key.jsonl --answers eval/answers.jsonl
+  ```
 
 ## One improvement you measured
 
 | What you changed | Points before | Points after | Kept? |
 |---|---|---|---|
-| | | | |
+| Claim-file routing, hyphen-less claim match, authorisation name match, image tables kept, source-type labels for the writer, rules open to customers, refusal needs the "refuse" intent | 87 of 110 (first full run) | every checked scenario passed when re-run (the 8 failing scenarios, 23 points) | Yes |
+| Heading context on chunks + collapse repeated bulletins (retrieval) | A2 and D2 failing | A2 and D2 passing; the deciding clause first | Yes |
 
-## Anything else you measured (optional)
+## Anything else you measured
 
-[Answer time, cost per answer, OCR accuracy, or a RAGAS, DeepEval or promptfoo run.]
+- **Payable calculator regression:** 815 of 815 settled and approved claims match the stored payable amount within ₹1.
+- **Answer time:** median 2.2 s on our own tests (maximum 5.2 s); the 60-second limit is never approached. Start-up from the committed cache: about 30 s (first ever start, with vision and speech reads: about 3½ minutes, paced by free-tier limits).
+- **Vision reads checked by hand:** all 8 image-based documents transcribed correctly, including the struck-through odometer (98,400 struck, 1,62,400 initialled), the chat time (11:40 pm), the 2027 rate table, and the circular whose text layer disagrees with its scan (₹1,60,000 in the text layer, ₹1,00,000 in the image; the image was used). The fax was correctly judged illegible.
+- **Cost:** ₹0. Free tiers only (Groq, Gemini, OpenRouter); every reply is cached, so re-running a question costs nothing.

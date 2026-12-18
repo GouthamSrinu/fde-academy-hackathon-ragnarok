@@ -61,7 +61,7 @@ Tests (offline, no model needed): `python -m pytest tests -q`
 |---|---|
 | RAGnarök scenarios, from [SCORECARD.md](SCORECARD.md) | [points] of 110 checked, plus voice |
 | Offline unit tests in `tests/` | 21 passed |
-| Your own tests in `eval/` | [result] |
+| Our own tests in `eval/` | 66 of 68 points end to end (32 questions); retrieval recall@5 100%, recall@1 81% (52 questions) |
 
 The details are in [EVALUATION.md](EVALUATION.md), the product brief in [PRD.md](PRD.md) and the key decisions in [DECISIONS.md](DECISIONS.md).
 

@@ -142,14 +142,16 @@ class Index:
         return (" and ".join(clauses) or "1=1"), params
 
     def search(self, query, role="claims_manager", k=8, include_inactive=False, doc_types=None, files=None,
-               rerank=True):
+               rerank=True, dense=True, bm25=True, authority=True, dedupe=True):
+        """Hybrid search. The keyword switches exist so eval/retrieval_eval.py can measure each stage."""
+        use_bm25, use_dense = bm25, dense
         where, params = self._where(role, include_inactive, doc_types, files)
         allowed = {r["id"] for r in self.conn.execute(f"select id from chunks where {where}", params)}
         if not allowed:
             return []
         terms = [t for t in re.findall(r"[a-z0-9][a-z0-9.-]*", query.lower()) if t not in STOP and len(t) > 1]
         bm25 = []
-        if terms:
+        if terms and use_bm25:
             fts_q = " OR ".join('"' + t.replace('"', "") + '"' for t in terms)
             try:
                 rows = self.conn.execute(
@@ -159,7 +161,7 @@ class Index:
             except sqlite3.OperationalError:
                 bm25 = []
         dense = []
-        if self.vectors is not None and self.embedder is not None:
+        if use_dense and self.vectors is not None and self.embedder is not None:
             qv = self.embedder.encode(["Represent this sentence for searching relevant passages: " + query],
                                       normalize_embeddings=True)[0]
             sims = self.vectors @ qv
@@ -176,7 +178,7 @@ class Index:
             body = re.sub(r"\W+", " ", h.text.split("\n", 1)[-1].lower())
             body = re.sub(r"^\s*part [a-z] [^\n]{0,60}?(?=[a-z]\d)", "", body)
             body = re.sub(r"claims desk weekly bulletin week of \d+ \w+ \d+", "", body).strip()
-            if body in seen:
+            if dedupe and body in seen:
                 continue  # the same sentence repeated in many weekly bulletins counts once
             seen.add(body)
             hits.append(h)
@@ -191,7 +193,7 @@ class Index:
                 h.score = h.score * 100
         # authority prior: a clause of the wording should outrank a bulletin or the FAQ that paraphrases it
         for h in hits:
-            h.score += (h.authority or 0) / 60.0
+            h.score += (h.authority or 0) / 60.0 if authority else 0.0
         hits.sort(key=lambda h: -h.score)
         return hits[:k]
 
