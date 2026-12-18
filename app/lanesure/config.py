@@ -41,12 +41,13 @@ LLM_CACHE_PATH = _path("LLM_CACHE_PATH", REPO_DIR / ".cache" / "llm_cache.sqlite
 DEFAULT_LLM_CHAIN = ",".join([
     "https://api.groq.com/openai/v1|openai/gpt-oss-120b|GROQ_API_KEY",
     "https://api.groq.com/openai/v1|openai/gpt-oss-20b|GROQ_API_KEY",
+    "https://api.groq.com/openai/v1|qwen/qwen3.8-27b|GROQ_API_KEY",
     "https://generativelanguage.googleapis.com/v1beta/openai|gemini-2.5-flash|GEMINI_API_KEY",
     "https://openrouter.ai/api/v1|google/gemma-4-31b-it:free|OPENROUTER_API_KEY",
 ])
 DEFAULT_VISION_CHAIN = ",".join([
     "https://generativelanguage.googleapis.com/v1beta/openai|gemini-2.5-flash|GEMINI_API_KEY",
-    "https://api.groq.com/openai/v1|meta-llama/llama-4-scout-17b-16e-instruct|GROQ_API_KEY",
+    "https://api.groq.com/openai/v1|qwen/qwen3.8-27b|GROQ_API_KEY",
     "https://openrouter.ai/api/v1|google/gemma-4-31b-it:free|OPENROUTER_API_KEY",
 ])
 

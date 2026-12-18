@@ -169,14 +169,29 @@ class Index:
         for ranked in (bm25, dense):
             for rank, cid in enumerate(ranked):
                 fused[cid] = fused.get(cid, 0) + 1.0 / (60 + rank)
-        cand = sorted(fused, key=lambda c: -fused[c])[:30]
-        hits = [self._hit(cid, fused[cid]) for cid in cand]
+        cand = sorted(fused, key=lambda c: -fused[c])[:40]
+        hits, seen = [], set()
+        for cid in cand:
+            h = self._hit(cid, fused[cid])
+            body = re.sub(r"\W+", " ", h.text.split("\n", 1)[-1].lower())
+            body = re.sub(r"claims desk weekly bulletin week of \d+ \w+ \d+", "", body).strip()
+            if body in seen:
+                continue  # the same sentence repeated in many weekly bulletins counts once
+            seen.add(body)
+            hits.append(h)
+        hits = hits[:30]
         model = self._rerank_model() if rerank else None
         if model and hits:
             scores = model.predict([(query, h.text[:1500]) for h in hits])
             for h, s in zip(hits, scores):
                 h.score = float(s)
-            hits.sort(key=lambda h: -h.score)
+        else:
+            for h in hits:
+                h.score = h.score * 100
+        # authority prior: a clause of the wording should outrank a bulletin or the FAQ that paraphrases it
+        for h in hits:
+            h.score += (h.authority or 0) / 30.0
+        hits.sort(key=lambda h: -h.score)
         return hits[:k]
 
     def _hit(self, cid, score):

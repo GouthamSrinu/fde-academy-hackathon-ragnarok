@@ -75,7 +75,7 @@ def _vision_read(sha, key, image_bytes, mime="image/png"):
     """Vision transcription with the committed cache. Returns (text, legibility, reader) or None if no model works."""
     cached = _media_cache_get(sha, key)
     if cached:
-        return cached["text"], cached.get("legibility", "good"), cached.get("reader", "vision")
+        return cached["text"], _legibility(cached["text"], cached.get("legibility", "good")), cached.get("reader", "vision")
     try:
         out = llm.vision(image_bytes, VISION_PROMPT, mime=mime)
     except Exception as e:
@@ -85,6 +85,7 @@ def _vision_read(sha, key, image_bytes, mime="image/png"):
         m = re.search(r"LEGIBILITY:\s*(good|partial|illegible)", out, re.I)
         legibility = m.group(1).lower() if m else "good"
         text = re.sub(r"\n?LEGIBILITY:.*$", "", out, flags=re.I | re.S).strip()
+        legibility = _legibility(text, legibility)
         _media_cache_put(sha, key, {"text": text, "legibility": legibility, "reader": "vision"})
         return text, legibility, "vision"
     ocr = _tesseract(image_bytes)
@@ -94,6 +95,15 @@ def _vision_read(sha, key, image_bytes, mime="image/png"):
         _media_cache_put(sha, key, {"text": text, "legibility": legibility, "reader": f"tesseract (confidence {conf:.0f})"})
         return text, legibility, f"tesseract (confidence {conf:.0f})"
     return None
+
+
+def _legibility(text, stated):
+    """A page that is mostly [illegible] is unreadable, whatever the model said about it."""
+    marks = len(re.findall(r"\[illegible\]", text, re.I))
+    words = len(re.findall(r"[A-Za-z]{3,}", re.sub(r"\[illegible\]", "", text, flags=re.I)))
+    if marks >= 5 and marks * 4 >= words:
+        return "illegible"
+    return stated
 
 
 def _tesseract(image_bytes):

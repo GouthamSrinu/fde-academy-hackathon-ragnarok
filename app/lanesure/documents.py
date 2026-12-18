@@ -339,14 +339,18 @@ def _chunk_legal(doc):
     in_annex_c = in_annex = False
     dt = doc.doc_type
 
+    heading = ""
+
     def flush():
         body = "\n".join(cur).strip()
         if body:
+            if heading and cur_loc.startswith(("clause", "section", "paragraph")) and heading not in body:
+                body = f"({heading})\n{body}"
             units.append(Unit(cur_loc, body))
         cur.clear()
 
     in_contents = False
-    for line in lines:
+    for i, line in enumerate(lines):
         if not line:
             continue
         if line.lower() == "contents":
@@ -366,6 +370,7 @@ def _chunk_legal(doc):
             label = re.sub(r"^(Schedule|Annexure|Part|Section)\s+", lambda x: x.group(1).title() + " ", label)
             cur_loc = label
             context = line
+            heading = line
             in_annex_c = bool(re.match(r"annexure\s+c\b", line, re.I))
             in_annex = in_annex or bool(re.match(r"annexure\b", line, re.I))
             cur.append(line)
@@ -391,12 +396,19 @@ def _chunk_legal(doc):
             hid = HEADING_NUM.match(line).group("id")
             cur_loc = f"section {hid}"
             context = line
+            heading = line
             cur.append(line)
             continue
         if dt in ("circular", "memo", "rate_card", "siu", "audit", "letter", "fax") and PARA.match(line):
             flush()
             cur_loc = f"paragraph {PARA.match(line).group('id')}"
             cur.append(line)
+            continue
+        nxt = next((l for l in lines[i + 1:] if l), "")
+        if len(line) < 80 and not line.endswith((".", ",", ";")) and line[:1].isupper() and (
+                CLAUSE.match(nxt) or SECTION.match(nxt)):
+            flush()
+            heading = line  # a sub-heading such as "Nil Depreciation add-on (code ZD)"
             continue
         cur.append(line)
     flush()

@@ -1,0 +1,56 @@
+{
+ "text": "Thank you for calling LaneShare General Insurance. This call is recorded for quality. My name is Priya. How can I help you today? Hi Priya. This is Rajesh Mehta. I'm calling about my car claim. The claim number is CL260003158. Thank you, Mr. Mehta. Could you confirm the registration number of the vehicle? MH01FL3631. It's a Tatin Nexon. Thank you. I can see the claim. It has been assessed and is waiting for approval. It has been waiting since September. Nobody calls me back. I want to make a formal complaint about this delay. I am sorry about the delay, Mr. Mehta. I have registered your complaint on this call today. Wednesday, the 9th of December. The grievance team will contact you within the timelines in our grievance policy. Fine. Please make sure someone actually calls me. I will note that. Thank you for calling Lane Sure. Goodbye.",
+ "language": "English",
+ "segments": [
+  [
+   0.0,
+   9.6,
+   "Thank you for calling LaneShare General Insurance. This call is recorded for quality. My name is Priya. How can I help you today?"
+  ],
+  [
+   10.7,
+   22.5,
+   "Hi Priya. This is Rajesh Mehta. I'm calling about my car claim. The claim number is CL260003158."
+  ],
+  [
+   23.6,
+   29.1,
+   "Thank you, Mr. Mehta. Could you confirm the registration number of the vehicle?"
+  ],
+  [
+   30.0,
+   36.1,
+   "MH01FL3631. It's a Tatin Nexon."
+  ],
+  [
+   37.2,
+   42.9,
+   "Thank you. I can see the claim. It has been assessed and is waiting for approval."
+  ],
+  [
+   44.1,
+   51.8,
+   "It has been waiting since September. Nobody calls me back. I want to make a formal complaint about this delay."
+  ],
+  [
+   53.1,
+   59.6,
+   "I am sorry about the delay, Mr. Mehta. I have registered your complaint on this call today."
+  ],
+  [
+   60.0,
+   65.7,
+   "Wednesday, the 9th of December. The grievance team will contact you within the timelines in"
+  ],
+  [
+   65.7,
+   74.2,
+   "our grievance policy. Fine. Please make sure someone actually calls me. I will note that."
+  ],
+  [
+   75.0,
+   78.0,
+   "Thank you for calling Lane Sure. Goodbye."
+  ]
+ ]
+}

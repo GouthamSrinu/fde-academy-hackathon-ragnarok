@@ -103,7 +103,7 @@ class Assistant:
         prompt = prompts.ROUTER.format(today=config.TODAY.isoformat(), role=role, user_id=user_id, history=history,
                                        schema=self.db.schema_text())
         route = llm.chat_json([{"role": "system", "content": prompt},
-                               {"role": "user", "content": question}], max_tokens=900)
+                               {"role": "user", "content": question}], max_tokens=700)
         if not route:
             raise llm.NoModel("the router returned no JSON")
         # code validates and normalises what the model read; a regex pass is only a safety net for IDs
@@ -478,7 +478,7 @@ class Assistant:
 
     def _h_doc_question(self, r, q, user_id, role, mem):
         question = r.get("english_question") or q
-        hits = self.index.search(question, role=role, k=8)
+        hits = self.index.search(question, role=role, k=6)
         if not hits:
             return Result(value="not_found", answer="LaneSure's documents do not cover that.")
         return self._write(prompts.WRITER, question, hits, role)
@@ -496,10 +496,10 @@ class Assistant:
             if h.owner != "lanesure":
                 label += " (ANOTHER INSURER'S DOCUMENT, not LaneSure's)"
             body = h.text.split("\n", 1)[-1]
-            ctx.append(f"<data>\n{label}\n{body[:1800]}\n</data>")
+            ctx.append(f"<data>\n{label}\n{body[:1200]}\n</data>")
         prompt = template.format(today=config.TODAY.isoformat(), role=role.replace("_", " "), question=question,
                                  context="\n".join(ctx))
-        out = llm.chat_json([{"role": "user", "content": prompt}], max_tokens=900)
+        out = llm.chat_json([{"role": "user", "content": prompt}], max_tokens=700)
         ids = [i for i in (out.get("sources") or []) if isinstance(i, int) and 1 <= i <= len(hits)]
         sources = [hits[i - 1].source for i in ids] or ([hits[0].source] if out.get("value") not in ("not_found",) else [])
         value = out.get("value")

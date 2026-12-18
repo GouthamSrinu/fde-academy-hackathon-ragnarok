@@ -44,35 +44,118 @@ class NoModel(RuntimeError):
     """Every model in a chain failed or had no key."""
 
 
-def _call_chain(chain, messages, max_tokens, json_mode, temperature):
-    errors = []
-    for base_url, model, key_env in chain:
-        key = os.environ.get(key_env, "") if key_env != "NONE" else "none"
-        if not key:
-            errors.append(f"{model}: no {key_env}")
-            continue
-        for attempt in (1, 2):
+# ---------------------------------------------------------------- free-tier pacing
+# Free plans limit each model by tokens per minute and requests per day (Groq: 8,000 TPM and 100 requests a day per
+# model). We track both locally, pick a model with room, wait briefly when none has room, and stop spending a model's
+# daily budget before it runs out so the live demo keeps working.
+TPM = int(os.environ.get("LLM_TPM", "8000"))
+DAILY = int(os.environ.get("LLM_DAILY_REQUESTS", "100"))
+DAILY_RESERVE = int(os.environ.get("LLM_DAILY_RESERVE", "10"))
+_usage = {}       # model -> [(time, tokens)]
+_cooldown = {}    # model -> time when it may be used again
+
+
+def _estimate(messages, max_tokens):
+    chars = 0
+    for m in messages:
+        c = m["content"]
+        chars += len(c) if isinstance(c, str) else sum(len(p.get("text", "")) + (3000 if p.get("type") == "image_url"
+                                                                                else 0) for p in c)
+    return int(chars / 3.6) + max_tokens
+
+
+def _day_count(model):
+    day = time.strftime("%Y-%m-%d")
+    with _lock:
+        c = _cache()
+        c.execute("create table if not exists usage (day text, model text, n int, primary key (day, model))")
+        row = c.execute("select n from usage where day=? and model=?", (day, model)).fetchone()
+    return row[0] if row else 0
+
+
+def _count_request(model):
+    day = time.strftime("%Y-%m-%d")
+    with _lock:
+        c = _cache()
+        c.execute("insert into usage values (?,?,1) on conflict(day, model) do update set n = n + 1", (day, model))
+        c.commit()
+
+
+def _room(model, need):
+    now = time.time()
+    if _cooldown.get(model, 0) > now:
+        return False
+    used = sum(t for at, t in _usage.get(model, []) if now - at < 60)
+    return used + need <= TPM
+
+
+def _record(model, tokens):
+    now = time.time()
+    _usage[model] = [(at, t) for at, t in _usage.get(model, []) if now - at < 60] + [(now, tokens)]
+
+
+def _call_chain(chain, messages, max_tokens, json_mode, temperature, max_wait=None):
+    """Try models in order, skipping any without room this minute; wait (bounded) if none has room."""
+    need = min(_estimate(messages, max_tokens), TPM)
+    deadline = time.time() + (max_wait if max_wait is not None else float(os.environ.get("LLM_MAX_WAIT", "50")))
+    errors, failed = [], set()
+    while True:
+        tried_any = False
+        now = time.time()
+        # prefer models with room this minute (by our estimate), then the least used; Groq's own 429s are final
+        order = sorted(chain, key=lambda c: (not _room(c[1], need),
+                                             sum(t for at, t in _usage.get(c[1], []) if now - at < 60)))
+        for base_url, model, key_env in order:
+            if model in failed or _cooldown.get(model, 0) > time.time():
+                continue
+            key = os.environ.get(key_env, "") if key_env != "NONE" else "none"
+            if not key:
+                if f"{model}: no {key_env}" not in errors:
+                    errors.append(f"{model}: no {key_env}")
+                continue
+            if key_env != "NONE" and _day_count(model) >= DAILY - DAILY_RESERVE and not os.environ.get("LLM_USE_RESERVE"):
+                if f"{model}: daily budget kept in reserve" not in errors:
+                    errors.append(f"{model}: daily budget kept in reserve")
+                continue
+            with _lock:
+                _record(model, need)
+            tried_any = True
             try:
                 client = OpenAI(base_url=base_url, api_key=key, timeout=config.LLM_TIMEOUT, max_retries=0)
                 kwargs = dict(model=model, messages=messages, max_tokens=max_tokens, temperature=temperature)
                 if json_mode:
                     kwargs["response_format"] = {"type": "json_object"}
+                if "gpt-oss" in model:
+                    kwargs["reasoning_effort"] = "low"
+                _count_request(model)
                 out = client.chat.completions.create(**kwargs)
                 text = out.choices[0].message.content or ""
-                if text.strip():
+                text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
+                if text:
                     return text, model
                 errors.append(f"{model}: empty reply")
-                break
-            except Exception as e:  # rate limit, timeout, bad model id: try again once, then the next model
+                failed.add(model)
+            except Exception as e:  # rate limit: cool this model down; any other error: skip it for this call
+                s = str(e)
                 msg = f"{model}: {type(e).__name__}"
-                if "429" in str(e) or "rate" in str(e).lower():
-                    msg += " (rate limited)"
-                errors.append(msg)
-                if attempt == 1 and ("429" in str(e) or "timeout" in str(e).lower()):
-                    time.sleep(1.5)
-                    continue
-                break
-    raise NoModel("; ".join(errors) or "no model configured")
+                if "429" in s or "rate limit" in s.lower():
+                    m = re.search(r"try again in (?:(\d+)m)?([\d.]+)s", s)
+                    wait = (int(m.group(1) or 0) * 60 + float(m.group(2)) + 1) if m else 20
+                    _cooldown[model] = time.time() + wait
+                    msg += f" (rate limited for {wait:.0f}s)"
+                    if wait > 120:
+                        failed.add(model)  # a daily limit, not a per-minute one
+                else:
+                    failed.add(model)
+                errors.append(msg[:160])
+        if time.time() > deadline:
+            break
+        live = [m for _, m, k in chain if m not in failed and (k == "NONE" or os.environ.get(k))]
+        if not live:
+            break
+        if not tried_any:
+            time.sleep(1.0)  # every model is at its per-minute limit: wait for room rather than fail
+    raise NoModel("; ".join(errors[-6:]) or "no model configured")
 
 
 def chat(messages, max_tokens=1200, json_mode=False, temperature=0.0, cache=True):
@@ -123,7 +206,7 @@ def vision(image_bytes, prompt, mime="image/png", max_tokens=2500):
         {"type": "text", "text": prompt},
         {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}},
     ]}]
-    text, _ = _call_chain(config.VISION_CHAIN, messages, max_tokens, json_mode=False, temperature=0.0)
+    text, _ = _call_chain(config.VISION_CHAIN, messages, max_tokens, json_mode=False, temperature=0.0, max_wait=150)
     _put(key, text)
     return text
 
