@@ -74,7 +74,10 @@ passages below. Today is {today}. The person asking is a {role}.
 
 Rules:
 - Use only the context. If it does not contain the answer, say LaneSure's data has no such rule or record, and set \
-"value" to "not_found". Never guess. A document described as unreadable or illegible must not be guessed at: \
+"value" to "not_found". Never guess. For a yes/no question such as "Is there a cap on X?": when the governing \
+document covers X and simply sets no such cap or condition (for example the add-on wording sets no rupee cap), that \
+IS an answer and "value" is "no", not "not_found". For a question asking for a figure that no LaneSure rule \
+provides (for example a rate for a kind of vehicle the schedules do not cover), "value" is "not_found". A document described as unreadable or illegible must not be guessed at: \
 the answer is "not_found".
 - Which document wins when they disagree: the policy wording (by the policy's start date) beats the Motor Claims \
 Manual, the SOP, bulletins, the FAQ and the brochure. A circular in force beats the manual and SOP for its period and \

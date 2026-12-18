@@ -8,7 +8,8 @@ All numbers below were measured on 19 December 2026 with the commands shown. The
 |---|---|---|---|---|---|
 | First full local run of all 53 questions | 87 | 7 of 7 | 22 of 28 | 42 of 51 | 16 of 24 |
 | After the fixes listed under "One improvement you measured", re-running each failing scenario | every checked scenario passed | | | | |
-| Live URL, full run → [SCORECARD.md](SCORECARD.md) | [see SCORECARD.md] | | | | |
+| **Live URL, full run → [SCORECARD.md](SCORECARD.md)** | **104** | 7 of 7 | 26 of 28 | 51 of 51 | 20 of 24 |
+| Fixes for the two live misses (C6, F2), re-tested locally | both pass, with A2, A4, D3, E8, F4, F5 re-checked | | | | |
 
 Voice (D9, 4 points) is shown in the video. What failed in the first full run, and why:
 
@@ -22,6 +23,13 @@ Voice (D9, 4 points) is shown in the video. What failed in the first full run, a
 | F2 | The writer trusted the manual's ₹50,000 over the add-on wording | Passages now say their source type ("add-on wording, part of the contract: highest authority") |
 | F4 | The router declined a health-insurance question as out of scope | A question about LaneSure's rules is never out of scope; refusing needs the "refuse" intent |
 | F5 | Customers could not see the manual at all (rules documents were staff-only) | Only records about other people stay staff-only; rules are open to everyone |
+
+The two misses on the live run, and their fixes (in the code, awaiting the next deploy):
+
+| Scenario | Why it failed | Fix |
+|---|---|---|
+| C6 | "Summarise the surveyor's remarks" was routed to claim-file documents, which hold only a helpline transcript for that claim | Survey remarks and grievances are database records: send them to the database path |
+| F2 | The right answer (no rupee cap; the wording beats the manual) with `value` set to `not_found` instead of `no` | The writer is told that "the governing document sets no such cap" is an answer, `no`; `not_found` is for figures no rule provides |
 
 ## Retrieval
 

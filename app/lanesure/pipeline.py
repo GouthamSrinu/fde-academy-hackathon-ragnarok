@@ -473,6 +473,11 @@ class Assistant:
     def _h_claim_file_fact(self, r, q, user_id, role, mem):
         claim_no = r.get("claim_no")
         question = r.get("english_question") or q
+        if claim_no and re.search(r"remark|grievance", question, re.I) and not re.search(
+                r"field note|handwrit|odometer|chat|letter|fax|record", question, re.I):
+            # survey remarks and grievances are database records, not documents on the claim file
+            r = dict(r, fact=question)
+            return self._h_claim_details(r, q, user_id, role, mem)
         hits = self._claim_file(claim_no, role) if claim_no else []
         hits = [h for h in hits if h.status not in ("unreadable", "pending")]
         unreadable = self._unreadable_matching(question, claim_no)

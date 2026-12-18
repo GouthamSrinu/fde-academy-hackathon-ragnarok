@@ -6,7 +6,7 @@ An AI assistant for LaneSure's motor claims desk: customers and staff ask in pla
 
 | | |
 |---|---|
-| Live assistant | [https://YOUR-URL/ask](https://YOUR-URL/ask) · try it at [https://YOUR-URL/docs](https://YOUR-URL/docs) · chat and voice at [https://YOUR-URL/](https://YOUR-URL/) |
+| Live assistant | [https://lanesure-claims-638501167279.asia-south1.run.app/ask](https://lanesure-claims-638501167279.asia-south1.run.app/ask) · try it at [https://lanesure-claims-638501167279.asia-south1.run.app/docs](https://lanesure-claims-638501167279.asia-south1.run.app/docs) · chat and voice at [https://lanesure-claims-638501167279.asia-south1.run.app/](https://lanesure-claims-638501167279.asia-south1.run.app/) |
 | Video walkthrough | [link, 8 to 10 minutes] |
 | Team | [name and GitHub handle for each person] |
 
@@ -59,7 +59,7 @@ Tests (offline, no model needed): `python -m pytest tests -q`
 
 | Test | Result |
 |---|---|
-| RAGnarök scenarios, from [SCORECARD.md](SCORECARD.md) | [points] of 110 checked, plus voice |
+| RAGnarök scenarios, from [SCORECARD.md](SCORECARD.md), run against the live URL | 104 of 110 checked, plus voice (D9, in the video) |
 | Offline unit tests in `tests/` | 21 passed |
 | Our own tests in `eval/` | 66 of 68 points end to end (32 questions); retrieval recall@5 100%, recall@1 81% (52 questions) |
 
