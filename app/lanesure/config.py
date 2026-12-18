@@ -69,6 +69,12 @@ VISION_CHAIN = _chain("VISION_CHAIN", DEFAULT_VISION_CHAIN)
 ASR_BASE_URL = os.environ.get("ASR_BASE_URL", "https://api.groq.com/openai/v1")
 ASR_MODELS = [m.strip() for m in os.environ.get("ASR_MODELS", "whisper-large-v3,whisper-large-v3-turbo").split(",") if m.strip()]
 ASR_KEY_ENV = os.environ.get("ASR_KEY_ENV", "GROQ_API_KEY")
+# Fallback speech-to-text when Groq Whisper is unavailable: a chat model that accepts audio (free on Gemini;
+# OpenRouter's audio models need paid credit, so they are not in the default).
+ASR_CHAT_CHAIN = _chain("ASR_CHAT_CHAIN", ",".join([
+    "https://generativelanguage.googleapis.com/v1beta/openai|gemini-3.1-flash-lite|GEMINI_API_KEY",
+    "https://generativelanguage.googleapis.com/v1beta/openai|gemini-flash-lite-latest|GEMINI_API_KEY",
+]))
 
 LLM_MOCK = bool(os.environ.get("LLM_MOCK"))
 LLM_TIMEOUT = float(os.environ.get("LLM_TIMEOUT", "25"))

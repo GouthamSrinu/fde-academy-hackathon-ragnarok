@@ -105,7 +105,10 @@ async function startRec() {
       stream.getTracks().forEach(t => t.stop());
       $("mic").classList.remove("live"); $("mic").textContent = "🎤 Speak";
       $("status").textContent = "Transcribing…";
-      const fd = new FormData(); fd.append("audio", new Blob(chunks, { type: rec.mimeType || "audio/webm" }), "question.webm");
+      let wav;
+      try { wav = await toWav(new Blob(chunks, { type: rec.mimeType || "audio/webm" })); }
+      catch (e) { $("status").textContent = "Could not read the recording; using the browser's recogniser."; browserRecognise(); return; }
+      const fd = new FormData(); fd.append("audio", wav, "question.wav");
       const r = await fetch("/transcribe", { method: "POST", body: fd });
       if (r.ok) { const d = await r.json(); $("q").value = d.text; ask(d.text); $("q").value = ""; }
       else { $("status").textContent = "Server speech-to-text unavailable; using the browser's recogniser."; browserRecognise(); }
@@ -113,6 +116,24 @@ async function startRec() {
     rec.start(); $("mic").classList.add("live"); $("mic").textContent = "■ Stop";
     $("status").textContent = "Listening… click Stop when you finish.";
   } catch (e) { $("status").textContent = "Microphone not available: " + e.message; }
+}
+// Browsers record WebM/Opus; convert to 16 kHz mono 16-bit WAV, which every speech-to-text model accepts.
+async function toWav(blob) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const buf = await ctx.decodeAudioData(await blob.arrayBuffer());
+  const rate = 16000, n = Math.round(buf.duration * rate);
+  const off = new OfflineAudioContext(1, n, rate);
+  const src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start();
+  const pcm = (await off.startRendering()).getChannelData(0);
+  const out = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+  const w = (o, s) => [...s].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); out.setUint32(4, 36 + pcm.length * 2, true); w(8, "WAVE"); w(12, "fmt ");
+  out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+  out.setUint32(24, rate, true); out.setUint32(28, rate * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+  w(36, "data"); out.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 0x7fff, true);
+  ctx.close();
+  return new Blob([out], { type: "audio/wav" });
 }
 function browserRecognise() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
