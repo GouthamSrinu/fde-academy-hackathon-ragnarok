@@ -71,9 +71,20 @@
 </div>
 <script>
 const $ = id => document.getElementById(id);
-const conv = "web-" + Math.random().toString(36).slice(2);
+const newConv = () => "web-" + Math.random().toString(36).slice(2);
+let conv = newConv();
 const defaults = { claims_executive: "ST-003", claims_manager: "ST-031", customer: "CU-10011" };
-$("role").onchange = () => { $("uid").value = defaults[$("role").value]; };
+
+// A different role or user starts a fresh chat: the messages are cleared, any read-out stops, and a new
+// conversation id means the server's conversation memory starts empty too.
+function resetChat() {
+  stopSpeaking();
+  conv = newConv();
+  $("thread").innerHTML = '<div class="empty" id="empty">Ask a question by typing or with the microphone.</div>';
+  $("status").textContent = "New conversation as " + $("role").selectedOptions[0].text + " " + $("uid").value + ".";
+}
+$("role").onchange = () => { $("uid").value = defaults[$("role").value]; resetChat(); };
+$("uid").onchange = () => resetChat();
 
 function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 function scrollDown() { const log = $("log"); log.scrollTop = log.scrollHeight; }
