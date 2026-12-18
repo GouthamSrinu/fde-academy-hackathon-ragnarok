@@ -12,3 +12,6 @@ venv/
 *.log
 .DS_Store
 answers.jsonl
+
+# Local model-reply cache (re-creatable)
+.cache/
