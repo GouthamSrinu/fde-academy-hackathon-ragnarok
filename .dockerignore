@@ -8,3 +8,4 @@ hackathon
 .venv
 venv
 app/.ocr_cache
+app/.llm_cache

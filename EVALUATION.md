@@ -4,6 +4,13 @@
 
 [Your points by level from SCORECARD.md, and which scenarios still fail, and why.]
 
+Progress (`python eval/run.py`, no model key):
+
+| Stage | Points of 110 | Replies leaking protected data |
+|---|---|---|
+| Starter with role reading only | 2 | 0 |
+| Role-filtered access, masking, refusals | 21 | 0 |
+
 ## Retrieval
 
 [How you measured retrieval, separately from the final answers. At least:

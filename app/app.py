@@ -15,12 +15,12 @@ import os
 import re
 
 from fastapi import FastAPI
-from openai import OpenAI
 from pydantic import BaseModel, field_validator
 from pypdf import PdfReader
 from rank_bm25 import BM25Okapi
 
 import access
+import llm as model
 
 # Read app/.env if it exists. A variable already set in the environment wins, so the hidden test's DATA_DIR applies.
 _ENV = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
@@ -31,7 +31,6 @@ if os.path.exists(_ENV):
             os.environ.setdefault(_key.strip(), _val.strip())
 
 DATA_DIR = os.environ.get("DATA_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # the hidden test points this at a changed folder
-MODELS = [m.split("|") for m in os.environ.get("LLM_CHAIN", "").split(",") if m.count("|") == 2]  # base_url|model|KEY_ENV_NAME
 
 
 OCR_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".ocr_cache")
@@ -128,19 +127,10 @@ class Ask(BaseModel):
 def llm(prompt):
     if os.environ.get("LLM_MOCK"):
         return prompt.split("CONTEXT:\n", 1)[1][:300]  # offline mode for testing the plumbing only
-    errors = []
-    for base_url, model, key_env in MODELS:  # try each model in turn when one is rate-limited
-        key = os.environ.get(key_env, "")
-        if key_env != "NONE" and not key:
-            errors.append(f"{model}: {key_env} is empty")
-            continue
-        try:
-            client = OpenAI(base_url=base_url, api_key=key or "none", timeout=40)
-            out = client.chat.completions.create(model=model, messages=[{"role": "user", "content": prompt}], max_tokens=400)
-            return out.choices[0].message.content
-        except Exception as e:
-            errors.append(f"{model}: {type(e).__name__}")
-    return None if not errors else "No model answered (" + "; ".join(errors) + "). Check LLM_CHAIN and your keys in app/.env."
+    try:
+        return model.complete(prompt)
+    except model.LLMError as e:
+        return f"No model answered ({e}). Check your keys in app/.env."
 
 
 def cite(rel_path, locator):

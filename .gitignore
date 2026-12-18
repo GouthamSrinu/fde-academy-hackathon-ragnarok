@@ -17,3 +17,4 @@ answers.jsonl
 # Local caches
 app/.ocr_cache/
 eval/last_score.json
+app/.llm_cache/
