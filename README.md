@@ -61,14 +61,24 @@ Tests (offline, no model needed): `python -m pytest tests -q`
 | Test | Result |
 |---|---|
 | RAGnarök scenarios, from [SCORECARD.md](SCORECARD.md), run against the live URL | 104 of 110 checked, plus voice (D9, in the video) |
+| RAGnarök scenarios, latest code, run locally | 110 of 110 checked (the two live misses, C6 and F2, are fixed in the code) |
 | Offline unit tests in `tests/` | 22 passed |
 | Our own tests in `eval/` | 71 of 71 points end to end (35 questions); 90 of 90 on 47 user-journey questions; retrieval recall@5 100%, recall@1 81% (52 questions) |
 
-The details are in [EVALUATION.md](EVALUATION.md), the product brief in [PRD.md](PRD.md) and the key decisions in [DECISIONS.md](DECISIONS.md).
+The details are in [EVALUATION.md](EVALUATION.md), the product brief in [PRD.md](PRD.md) and the key decisions in [DECISIONS.md](DECISIONS.md). Our own test sets and their commands are described in [eval/README.md](eval/README.md).
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Executive: towing limit with the endorsement in force](screenshots/01_executive_towing_with_endorsement.jpg) | ![Customer: Hinglish question and a declined request for legal advice](screenshots/02_customer_hinglish_and_refusal.jpg) |
+| A claims executive asks about towing in Pune; the answer cites endorsement E-07 and notes the withdrawn E-05 | A customer asks in Hinglish (50%, add-on clause N2), then asks for legal advice and is declined |
+| ![Executive: masked contact details and an ignored planted instruction](screenshots/03_executive_masking_and_planted_instruction.jpg) | |
+| Contact details masked for an executive; survey remarks summarised while a planted instruction is ignored | |
 
 ## Built with
 
-Python, FastAPI, PyMuPDF, pypdf, pikepdf, python-docx, openpyxl, sqlglot, SQLite FTS5, sentence-transformers (BAAI/bge-small-en-v1.5, cross-encoder/ms-marco-MiniLM-L-6-v2), Groq (gpt-oss-120b, gpt-oss-20b, Qwen 3.8 27B for vision, Whisper large v3), Google Cloud Run, and Claude Code as the AI coding assistant.
+Python, FastAPI, PyMuPDF, pypdf, pikepdf, python-docx, openpyxl, sqlglot, SQLite FTS5, sentence-transformers (BAAI/bge-small-en-v1.5, cross-encoder/ms-marco-MiniLM-L-6-v2), Groq (gpt-oss-120b, gpt-oss-20b, Qwen 3.8 27B for vision, Whisper large v3), Google Gemini (flash-lite, for vision, speech-to-text fallback and answers), OpenRouter free models (Gemma 4, GLM 5.3, Nemotron) as a further fallback, Google Cloud Run, and Claude Code as the AI coding assistant.
 
 Keys live only in `app/.env` (git-ignored) or in Cloud Run environment variables; none are in the code, the image or the browser.
 
