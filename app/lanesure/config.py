@@ -1,4 +1,4 @@
-﻿"""Settings for the LaneSure claims assistant. Everything can be overridden by environment variables.
+"""Settings for the LaneSure claims assistant. Everything can be overridden by environment variables.
 
 Keys live in app/.env (git-ignored) or in the host's environment. A variable already set in the environment wins over
 app/.env, so a judge's DATA_DIR always applies.
@@ -65,7 +65,7 @@ LLM_MOCK = bool(os.environ.get("LLM_MOCK"))
 LLM_TIMEOUT = float(os.environ.get("LLM_TIMEOUT", "25"))
 
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "BAAI/bge-small-en-v1.5")
-RERANK_MODEL = os.environ.get("RERANK_MODEL", "BAAI/bge-reranker-base")
+RERANK_MODEL = os.environ.get("RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
 USE_EMBEDDINGS = os.environ.get("USE_EMBEDDINGS", "1") != "0"
 USE_RERANKER = os.environ.get("USE_RERANKER", "1") != "0"
 

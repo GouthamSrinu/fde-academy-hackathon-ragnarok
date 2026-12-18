@@ -5,3 +5,5 @@ venv
 .venv
 screenshots
 hackathon
+.cache
+tests/__pycache__
