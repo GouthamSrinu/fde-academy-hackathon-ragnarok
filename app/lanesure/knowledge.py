@@ -82,6 +82,7 @@ class GarageEvent:
     action: str   # suspended, reinstated, joined
     file: str
     text: str
+    locator: str = "item 1"
 
 
 class Knowledge:
@@ -314,13 +315,13 @@ class Knowledge:
             for m in re.finditer(r"(?:From|from)\s+(\d{1,2}\s+\w+\s+\d{4}),?\s+garage\s+(G-\d+)[^.]*?\b(is suspended|is back "
                                  r"in|has joined|joins|returned to|is reinstated|is removed|leaves)", line):
                 self.garage_events.append(GarageEvent(parse_date(m.group(1)), m.group(2), _action(m.group(3)), d.file,
-                                                      line))
+                                                      line, u.locator))
             m = re.search(r"Correction[^:]*:\s*garage\s+(G-\d+)[^.]*?\b(returned to|is suspended|joined|is back in)"
                           r"[^.]*?from\s+(\d{1,2}\s+\w+\s+\d{4}),?\s+not\s+(\d{1,2}\s+\w+\s+\d{4})", line)
             if m:
                 g, act, right, wrong = m.group(1), _action(m.group(2)), parse_date(m.group(3)), parse_date(m.group(4))
                 self.garage_events = [e for e in self.garage_events if not (e.garage == g and e.when == wrong)]
-                self.garage_events.append(GarageEvent(right, g, act, d.file, line + " (correction)"))
+                self.garage_events.append(GarageEvent(right, g, act, d.file, line + " (correction)", u.locator))
 
     def _register(self, d):
         self.garage_register_file = d.file

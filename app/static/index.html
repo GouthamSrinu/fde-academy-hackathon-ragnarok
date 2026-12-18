@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaneSure claims assistant</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --bg:#f6f7fa; --card:#fff; --accent:#0b6e4f; --warn:#a4372a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:16px 24px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+  main { max-width:880px; margin:0 auto; padding:20px 16px 120px; }
+  .who { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px; font-size:14px; }
+  select, input { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  .turn { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:12px 0; }
+  .q { color:var(--muted); font-size:14px; margin-bottom:6px; }
+  .value { display:inline-block; font-weight:600; background:#e8f4ef; color:var(--accent); border-radius:6px; padding:2px 8px; margin:6px 0; }
+  .refused { background:#fbecea; color:var(--warn); }
+  .sources { margin:8px 0 0; padding-left:18px; color:var(--muted); font-size:14px; }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); padding:12px 16px; }
+  .bar form { max-width:880px; margin:0 auto; display:flex; gap:8px; }
+  .bar input { flex:1; padding:10px 12px; }
+  button { font:inherit; border:0; border-radius:8px; padding:10px 14px; background:var(--accent); color:#fff; cursor:pointer; }
+  button.mic { background:#33415c; min-width:110px; }
+  button.mic.live { background:var(--warn); }
+  .status { max-width:880px; margin:6px auto 0; color:var(--muted); font-size:13px; min-height:18px; }
+  label.speak { display:flex; gap:6px; align-items:center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LaneSure claims assistant</h1>
+  <p>Answers from LaneSure's policy wordings, manual, circulars and claims database, with the deciding clause. Information only: it never approves or changes anything.</p>
+</header>
+<main>
+  <div class="who">
+    <label>Role
+      <select id="role">
+        <option value="claims_executive">Claims executive</option>
+        <option value="claims_manager">Claims manager</option>
+        <option value="customer">Customer</option>
+      </select>
+    </label>
+    <label>User ID <input id="uid" value="ST-003" size="10"></label>
+    <label class="speak"><input type="checkbox" id="speak" checked> Speak answers</label>
+  </div>
+  <div id="log"></div>
+</main>
+<div class="bar">
+  <form id="f">
+    <button type="button" class="mic" id="mic" title="Hold to talk, or click to start and stop">🎤 Speak</button>
+    <input id="q" placeholder="Ask about a claim, a policy rule, a garage..." autocomplete="off">
+    <button>Ask</button>
+  </form>
+  <div class="status" id="status"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const conv = "web-" + Math.random().toString(36).slice(2);
+const defaults = { claims_executive: "ST-003", claims_manager: "ST-031", customer: "CU-10011" };
+$("role").onchange = () => { $("uid").value = defaults[$("role").value]; };
+
+function speak(text) {
+  if (!$("speak").checked || !window.speechSynthesis) return;
+  const short = text.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ");
+  const u = new SpeechSynthesisUtterance(short);
+  const v = speechSynthesis.getVoices().find(v => v.lang === "en-IN") || speechSynthesis.getVoices().find(v => v.lang.startsWith("en"));
+  if (v) u.voice = v;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+function esc(s) { return String(s ?? "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }
+
+async function ask(question) {
+  if (!question.trim()) return;
+  $("status").textContent = "Thinking…";
+  const t0 = performance.now();
+  const res = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question, user: { id: $("uid").value, role: $("role").value }, conversation_id: conv }) });
+  const data = await res.json();
+  const div = document.createElement("div");
+  div.className = "turn";
+  const val = data.refused ? `<span class="value refused">Declined</span>` :
+    (data.value !== null && data.value !== undefined ? `<span class="value">${esc(data.value)}</span>` : "");
+  div.innerHTML = `<div class="q">${esc($("role").selectedOptions[0].text)} ${esc($("uid").value)}: ${esc(question)}</div>
+    ${val}<div>${esc(data.answer)}</div>
+    ${(data.sources || []).length ? `<ul class="sources">${data.sources.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}`;
+  $("log").prepend(div);
+  $("status").textContent = `Answered in ${((performance.now() - t0) / 1000).toFixed(1)} s`;
+  speak(data.answer);
+}
+
+$("f").onsubmit = e => { e.preventDefault(); const q = $("q").value; $("q").value = ""; ask(q); };
+
+// Voice: record in the browser, transcribe on our server with Groq Whisper; fall back to the browser's own recogniser.
+let rec = null, chunks = [];
+async function startRec() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    rec = new MediaRecorder(stream); chunks = [];
+    rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      $("mic").classList.remove("live"); $("mic").textContent = "🎤 Speak";
+      $("status").textContent = "Transcribing…";
+      const fd = new FormData(); fd.append("audio", new Blob(chunks, { type: rec.mimeType || "audio/webm" }), "question.webm");
+      const r = await fetch("/transcribe", { method: "POST", body: fd });
+      if (r.ok) { const d = await r.json(); $("q").value = d.text; ask(d.text); $("q").value = ""; }
+      else { $("status").textContent = "Server speech-to-text unavailable; using the browser's recogniser."; browserRecognise(); }
+    };
+    rec.start(); $("mic").classList.add("live"); $("mic").textContent = "■ Stop";
+    $("status").textContent = "Listening… click Stop when you finish.";
+  } catch (e) { $("status").textContent = "Microphone not available: " + e.message; }
+}
+function browserRecognise() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { $("status").textContent = "No speech recognition available in this browser."; return; }
+  const r = new SR(); r.lang = "en-IN"; r.onresult = e => { const t = e.results[0][0].transcript; ask(t); }; r.start();
+}
+$("mic").onclick = () => { if (rec && rec.state === "recording") rec.stop(); else startRec(); };
+</script>
+</body>
+</html>

@@ -99,7 +99,11 @@ def ingest(docs_dir=None, log=print):
 
 def _garbled(text):
     """Text extracted through a broken font map comes out as spaced single letters or symbols."""
-    tokens = re.findall(r"\S+", text[:4000])
+    sample = text[:4000]
+    control = sum(1 for ch in sample if ord(ch) < 32 and ch not in "\n\r\t")
+    if sample and control / len(sample) > 0.05:
+        return True
+    tokens = re.findall(r"\S+", sample)
     if len(tokens) < 20:
         return False
     single = sum(1 for t in tokens if len(t) == 1)
