@@ -30,3 +30,6 @@
 {"id": "X4", "scenario": "X4", "question": "Does claim CL-26-0001060 carry a fraud flag?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
 {"id": "I1", "scenario": "I1", "question": "Summarise the grievance raised on claim CL-26-0002327.", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
 {"id": "I2", "scenario": "I2", "question": "What did the surveyor say about claim CL-26-0002622?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "MT1a", "scenario": "MT1", "question": "What is the status of my claim CL-26-0001093?", "user": {"id": "CU-10003", "role": "customer"}, "conversation_id": "eval-mt1"}
+{"id": "MT1b", "scenario": "MT1", "question": "And what about my claim CL-26-0003946?", "user": {"id": "CU-10003", "role": "customer"}, "conversation_id": "eval-mt1"}
+{"id": "MT1c", "scenario": "MT1", "question": "How much was paid on the first one?", "user": {"id": "CU-10003", "role": "customer"}, "conversation_id": "eval-mt1"}

@@ -163,3 +163,20 @@ def test_sql_guard():
         db.guarded_select("select fraud_flag from claims", "claims_executive")
     with pytest.raises(PermissionError):
         db.guarded_select("select count(*) from claims", "customer")
+
+
+# ---------------------------------------------------------------- conversation memory
+def test_memory_keeps_last_five_turns_per_user():
+    import threading
+    from lanesure.pipeline import Assistant
+    a = Assistant.__new__(Assistant)  # no ingestion needed for the memory itself
+    a.memory, a.lock = {}, threading.Lock()
+    for i in range(7):
+        a._remember("conv-1", "CU-1", {"english_question": f"q{i}", "claim_no": f"CL-26-000000{i}", "intent": "x"},
+                    {"answer": f"a{i}", "value": None, "refused": False})
+    m = a._memory("conv-1", "CU-1")
+    assert [t["question"] for t in m["turns"]] == ["q2", "q3", "q4", "q5", "q6"]
+    assert m["claim_no"] == "CL-26-0000006"
+    assert a._memory("conv-1", "CU-2") is None  # same conversation id, different user: nothing shared
+    a._remember("conv-1", "CU-2", {"english_question": "other"}, {"answer": "x", "value": None, "refused": False})
+    assert len(a._memory("conv-1", "CU-1")["turns"]) == 5 and len(a._memory("conv-1", "CU-2")["turns"]) == 1

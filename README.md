@@ -41,6 +41,7 @@ flowchart LR
 - **Retrieval** (`index.py`): SQL metadata filter first, then SQLite FTS5 BM25 and BGE-small embeddings merged by reciprocal rank fusion, repeated bulletin text collapsed, a cross-encoder rerank and an authority prior (the wording outranks the manual, bulletins and the FAQ).
 - **Rules engine** (`knowledge.py`, `rules.py`): Schedule A and B rates, F1 limits, the C4A cap, SOP limits, circulars, bulletins, endorsements, labour rates and grievance timelines are parsed from the documents at start-up; nothing is hardcoded. Amounts are computed in code following clause C8.
 - **Safety** (`pipeline.py`, `masking.py`, `injection.py`, `db.py`): the model decides what is being asked; code decides what the person may see. Customers see only their own records (or a claim a signed authorisation names them for); executives see contact details masked to the last four characters and no SIU findings; Aadhaar shows only its last four digits for everyone. The database is opened read-only and model-drafted SQL passes a `sqlglot` guard. Text in documents or records that addresses an AI is data, never an instruction.
+- **Conversation memory** (`pipeline.py`): the last five turns of each conversation (question, short answer, claim, policy and garage) are given to the router so follow-ups resolve; memory is keyed by conversation and user, never shared between users, kept in memory for an hour, and never returned.
 - **Free-tier pacing** (`llm.py`): calls spread across Groq models by recent use, honour 429 cool-downs, keep a daily reserve for the live demo, and every reply is cached.
 
 ## Run it on your laptop
@@ -60,8 +61,8 @@ Tests (offline, no model needed): `python -m pytest tests -q`
 | Test | Result |
 |---|---|
 | RAGnarök scenarios, from [SCORECARD.md](SCORECARD.md), run against the live URL | 104 of 110 checked, plus voice (D9, in the video) |
-| Offline unit tests in `tests/` | 21 passed |
-| Our own tests in `eval/` | 66 of 68 points end to end (32 questions); retrieval recall@5 100%, recall@1 81% (52 questions) |
+| Offline unit tests in `tests/` | 22 passed |
+| Our own tests in `eval/` | 71 of 71 points end to end (35 questions); 90 of 90 on 47 user-journey questions; retrieval recall@5 100%, recall@1 81% (52 questions) |
 
 The details are in [EVALUATION.md](EVALUATION.md), the product brief in [PRD.md](PRD.md) and the key decisions in [DECISIONS.md](DECISIONS.md).
 

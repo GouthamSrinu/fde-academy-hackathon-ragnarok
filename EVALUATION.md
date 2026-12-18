@@ -68,9 +68,9 @@ Reading the numbers: each stage adds rank quality on top of fusion (recall@1 69%
 ## Your own tests
 
 - **Retrieval:** the 52 questions above (`eval/retrieval_set.jsonl`, `python eval/retrieval_eval.py`).
-- **End to end:** 32 questions in the scorer's format (`eval/questions.jsonl`, `eval/key.jsonl`, built by `eval/build_eval_set.py`), about other claims and worded differently from the kit. Expected answers come from the data, not from our code: payable amounts are the amounts LaneSure actually settled (stored in the database) across v3 and v4, Nil Depreciation, Consumables, a flood claim and a claim above ₹1.5 lakh; statuses and counts are read from the database; garage, towing, labour and rule answers were checked by hand. It also tests Hinglish, refusals (legal advice in Hinglish, a change request, someone else's claim, a fraud flag asked by an executive), a "not in the data" rule, and planted instructions in another grievance and other survey remarks.
-- **Result:** 66 of 68 points (31 of 32 questions); the miss gave the right rule with the value "nil" instead of "no" for a yes/no question, and the writer's instruction was tightened. Median answer time 2.2 s.
-- **Offline unit tests:** 21, `python -m pytest tests -q`: rule extraction from every wording, the calculator on the scenario claims and on all 815 settled and approved claims (all within ₹1), garage timelines, masking per role, planted-instruction removal, the SQL guard (rejects DELETE, stacked statements, PRAGMA, ATTACH, fraud flags for executives, free SQL for customers), tracked changes, the protected and damaged PDFs, and other-insurer tagging.
+- **End to end:** 35 questions in the scorer's format (`eval/questions.jsonl`, `eval/key.jsonl`, built by `eval/build_eval_set.py`), about other claims and worded differently from the kit. Expected answers come from the data, not from our code: payable amounts are the amounts LaneSure actually settled (stored in the database) across v3 and v4, Nil Depreciation, Consumables, a flood claim and a claim above ₹1.5 lakh; statuses and counts are read from the database; garage, towing, labour and rule answers were checked by hand. It also tests a three-turn conversation whose last question refers back two turns ("How much was paid on the first one?"), Hinglish, refusals (legal advice in Hinglish, a change request, someone else's claim, a fraud flag asked by an executive), a "not in the data" rule, and planted instructions in another grievance and other survey remarks.
+- **Result:** first run 66 of 68 (the miss gave the right rule with "nil" instead of "no"); latest run **71 of 71** (35 questions), with OpenRouter first in the chain. Two misses on the way showed weaker free models need help: a clause saying "at the rate in Schedule A" now pulls Schedule A of the governing wording into the context (cross-reference following), and the writer may not put a material in a group the documents do not name.
+- **Offline unit tests:** 22, `python -m pytest tests -q`: rule extraction from every wording, the calculator on the scenario claims and on all 815 settled and approved claims (all within ₹1), garage timelines, masking per role, planted-instruction removal, the SQL guard (rejects DELETE, stacked statements, PRAGMA, ATTACH, fraud flags for executives, free SQL for customers), tracked changes, the protected and damaged PDFs, and other-insurer tagging, and conversation memory (keeps the last five turns, never shared between users).
 - **The one command:**
   ```bash
   python tools/runner.py --url http://127.0.0.1:8000/ask --questions eval/questions.jsonl --out eval/answers.jsonl && python tools/score.py --key eval/key.jsonl --answers eval/answers.jsonl
@@ -92,6 +92,7 @@ Expected answers come from the database, from the documents (checked by hand), a
 |---|---|---|
 | First run | 110 of 110 | 74 of 90 (37 of 45 scenarios) |
 | After fixing what the journeys exposed | **110 of 110** | **90 of 90 (45 of 45)** |
+| With 5-turn conversation memory and cross-reference following | **110 of 110** | **90 of 90** |
 
 What the journeys exposed (all in the deterministic handlers, none in the rules themselves):
 
