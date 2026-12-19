@@ -60,8 +60,8 @@ Tests (offline, no model needed): `python -m pytest tests -q`
 
 | Test | Result |
 |---|---|
-| RAGnarök scenarios, from [SCORECARD.md](SCORECARD.md), run against the live URL | 104 of 110 checked, plus voice (D9, in the video) |
-| RAGnarök scenarios, latest code, run locally | 110 of 110 checked (the two live misses, C6 and F2, are fixed in the code) |
+| RAGnarök scenarios, from [SCORECARD.md](SCORECARD.md) (latest code, kit data as shipped) | 110 of 110 checked, plus voice (D9, in the video) |
+| RAGnarök scenarios on the live URL (an earlier build) | 104 of 110; the two misses (C6, F2) are fixed in the latest code |
 | Offline unit tests in `tests/` | 22 passed |
 | Our own tests in `eval/` | 71 of 71 points end to end (35 questions); 90 of 90 on 47 user-journey questions; retrieval recall@5 100%, recall@1 81% (52 questions) |
 
