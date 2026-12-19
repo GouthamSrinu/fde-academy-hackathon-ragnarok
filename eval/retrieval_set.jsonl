@@ -1,0 +1,52 @@
+{"id": "R01", "kind": "text_pdf", "question": "How many days does LaneSure take to settle an admissible claim once it has the last document?", "gold": [["Policy_Wording_Private_Car", "clause F5"]]}
+{"id": "R02", "kind": "text_pdf", "question": "Is engine damage from driving through a flooded road covered if the policy has no add-ons?", "gold": [["Policy_Wording_Private_Car", "clause E4"]]}
+{"id": "R03", "kind": "text_pdf", "question": "Who keeps the salvage when a car is settled as a constructive total loss?", "gold": [["Policy_Wording_Private_Car", "clause C7"], ["Motor_Claims_Manual", "section 15.1"]]}
+{"id": "R04", "kind": "text_pdf", "question": "Which wording governs a policy that started in August 2026 when the accident happens in November?", "gold": [["Policy_Wording_Private_Car_v4", "clause A2"], ["Policy_Wording_Private_Car_v3", "clause A1"], ["Motor_Claims_Manual", "section 1.11"]]}
+{"id": "R05", "kind": "text_pdf", "question": "Who deals with claims for injury to a third party?", "gold": [["Policy_Wording_Private_Car", "clause D1"]]}
+{"id": "R06", "kind": "text_pdf", "question": "If I sell my car, does my no claim bonus move to my new car?", "gold": [["Policy_Wording_Private_Car", "clause G3"]]}
+{"id": "R07", "kind": "text_pdf", "question": "Is depreciation taken off painting labour?", "gold": [["Policy_Wording_Private_Car", "clause C3"], ["Motor_Claims_Manual", "section 5.3"]]}
+{"id": "R08", "kind": "text_pdf", "question": "What does the Engine Protect add-on pay for?", "gold": [["Addon_Covers_Wording", "clause P1"]]}
+{"id": "R09", "kind": "text_pdf", "question": "Can a customer buy Nil Depreciation for a seven year old car?", "gold": [["Addon_Covers_Wording", "clause N4"]]}
+{"id": "R10", "kind": "text_pdf", "question": "Are the deductibles still taken off when the policy has zero depreciation cover?", "gold": [["Addon_Covers_Wording", "clause N5"]]}
+{"id": "R11", "kind": "text_pdf", "question": "Where is the cap on consumables set out?", "gold": [["Addon_Covers_Wording", "clause K2"], ["Policy_Wording_Private_Car_v5", "clause C4A"]]}
+{"id": "R12", "kind": "text_pdf", "question": "Within how many working days must LaneSure acknowledge a complaint?", "gold": [["Grievance_Redressal_Policy", "clause R2"]]}
+{"id": "R13", "kind": "text_pdf", "question": "A customer is not satisfied with how their complaint was resolved. Who replies next and how quickly?", "gold": [["Grievance_Redressal_Policy", "clause R3"]]}
+{"id": "R14", "kind": "text_pdf", "question": "Which cities count as Metro Cities for LaneSure?", "gold": [["Motor_Claims_Manual", "section 1.14"]]}
+{"id": "R15", "kind": "text_pdf", "question": "What hours make a loss a night-time loss?", "gold": [["Motor_Claims_Manual", "section 1.16"]]}
+{"id": "R16", "kind": "text_pdf", "question": "Which cities make up Region West-3?", "gold": [["Motor_Claims_Manual", "section 1.23"]]}
+{"id": "R17", "kind": "text_pdf", "question": "Does a memo from the North-2 regional office apply to a claim handled in Pune?", "gold": [["Motor_Claims_Manual", "section 2.6"], ["Motor_Claims_Manual", "Annexure B"]]}
+{"id": "R18", "kind": "text_pdf", "question": "What should the desk do with a document on the claim file that cannot be read?", "gold": [["Motor_Claims_Manual", "section 2.8"], ["Motor_Claims_Manual", "Annexure D"]]}
+{"id": "R19", "kind": "text_pdf", "question": "How quickly must a survey be assigned in a city that is not a Metro City?", "gold": [["Motor_Claims_Manual", "section 4.9"]]}
+{"id": "R20", "kind": "text_pdf", "question": "On a handwritten field note, does a crossed-out odometer figure count?", "gold": [["Motor_Claims_Manual", "section 4.8"], ["Motor_Claims_Manual", "Annexure B"]]}
+{"id": "R21", "kind": "text_pdf", "question": "Do rejected claims count towards the Nil Depreciation claim limit?", "gold": [["Motor_Claims_Manual", "section 6.2"], ["Addon_Covers_Wording", "clause N3"]]}
+{"id": "R22", "kind": "text_pdf", "question": "Is a deductible applied to a towing bill?", "gold": [["Motor_Claims_Manual", "section 7.2"]]}
+{"id": "R23", "kind": "text_pdf", "question": "Is approval authority based on the garage estimate or on the payable amount?", "gold": [["Motor_Claims_Manual", "section 8.2"]]}
+{"id": "R24", "kind": "text_pdf", "question": "Who is allowed to read SIU case summaries?", "gold": [["Motor_Claims_Manual", "section 10.3"], ["Circular_LS-CL-2026-29", null]]}
+{"id": "R25", "kind": "text_pdf", "question": "Pune is tier 1 for labour rates. Does that make it a Metro City?", "gold": [["Motor_Claims_Manual", "Annexure D"], ["Motor_Claims_Manual", "Annexure E"], ["Motor_Claims_Manual", "section 1.14"]]}
+{"id": "R26", "kind": "text_pdf", "question": "Which endorsement raised the towing limit outside Metro Cities to 2,500 rupees?", "gold": [["Motor_Claims_Manual", "endorsement E-07"]]}
+{"id": "R27", "kind": "text_pdf", "question": "Is the 4,000 rupee towing limit for Metro Cities in force?", "gold": [["Motor_Claims_Manual", "endorsement E-09"]]}
+{"id": "R28", "kind": "text_pdf", "question": "How long did customers in Kolhapur and Sangli get to report flood losses in 2025?", "gold": [["Circular_LS-CL-2025-17", null]]}
+{"id": "R29", "kind": "text_pdf", "question": "What are the helpline's opening hours?", "gold": [["Circular_LS-CL-2025-09", null]]}
+{"id": "R30", "kind": "text_pdf", "question": "Which circular withdrew the 75,000 rupee photo assessment limit, and from when?", "gold": [["Circular_LS-CL-2026-36", null]]}
+{"id": "R31", "kind": "text_pdf", "question": "When is a claim emailed during the December system outage treated as intimated?", "gold": [["Circular_LS-CL-2026-42", null]]}
+{"id": "R32", "kind": "text_pdf", "question": "What approval limit does the Delhi NCR regional memo give executives for waterlogging claims?", "gold": [["Memo_NR-2_2026-14", null]]}
+{"id": "R33", "kind": "word", "question": "What must staff confirm with a caller before discussing a claim?", "gold": [["04_Claims_Desk_SOP", "section 2"]]}
+{"id": "R34", "kind": "word", "question": "Which signs mean a claim should get a fraud flag?", "gold": [["04_Claims_Desk_SOP", "section 7"]]}
+{"id": "R35", "kind": "word", "question": "What may the desk never say to a customer about a claim that has not been assessed yet?", "gold": [["04_Claims_Desk_SOP", "section 8"]]}
+{"id": "R36", "kind": "word", "question": "Was the customer update interval changed to 24 hours?", "gold": [["04_Claims_Desk_SOP", "section 6"], ["25_Claims_Desk_SOP_v2.4", "section 6"]]}
+{"id": "R37", "kind": "spreadsheet", "question": "What NCB does a customer get after three claim-free years?", "gold": [["06_Rate_Tables", "sheet NCB"], ["Policy_Wording_Private_Car", "Schedule C"]]}
+{"id": "R38", "kind": "spreadsheet", "question": "What payable amount can each role approve, in the rate tables?", "gold": [["06_Rate_Tables", "sheet Approval_limits"], ["04_Claims_Desk_SOP", "section 5"]]}
+{"id": "R39", "kind": "spreadsheet", "question": "What is the 2026 denting labour rate for a tier 1 garage?", "gold": [["26_Labour_Rate_Card_2026", "sheet Rates_2026"]]}
+{"id": "R40", "kind": "spreadsheet", "question": "Was garage G-106 in Delhi cashless on the November 2026 network list?", "gold": [["07_Network_Garages", null]]}
+{"id": "R41", "kind": "markdown", "question": "When was garage G-145 Metro Body Shop Nashik suspended from cashless repair?", "gold": [["bulletin_2026-08-03", null]]}
+{"id": "R42", "kind": "markdown", "question": "What was corrected about the date garage G-220 came back to the cashless network?", "gold": [["bulletin_2026-06-22", null]]}
+{"id": "R43", "kind": "markdown", "question": "How did the helpline agent answer a caller who wanted the agent to approve the claim?", "gold": [["13_Helpline_Call_Transcripts", "Call 5"]]}
+{"id": "R44", "kind": "csv", "question": "Why was claim CL-26-0004896 rejected?", "gold": [["12_Approval_Emails", "CL-26-0004896"]]}
+{"id": "R45", "kind": "scan", "question": "What photo assessment limit did the September 2026 circular set for collision claims?", "gold": [["Circular_LS-CL-2026-33", null]]}
+{"id": "R46", "kind": "scan", "question": "How many days did the November 2026 heavy rainfall relief give customers in Pune to report a loss?", "gold": [["Circular_LS-CL-2026-41", null]]}
+{"id": "R47", "kind": "scan", "question": "Up to what payable amount can a claims executive approve flood claims in Region West-3 from December 2026?", "gold": [["Circular_LS-CL-2026-44", null]]}
+{"id": "R48", "kind": "image", "question": "What depreciation will fibreglass parts have on policies starting in 2027?", "gold": [["20_Rate_Card_Addendum", null]]}
+{"id": "R49", "kind": "image", "question": "What did the surveyor write about a taxi meter bracket under the dashboard?", "gold": [["SV-26-0002811_field_note", null]]}
+{"id": "R50", "kind": "image", "question": "Which vehicle was hit by a tempo near Baner, according to the customer's chat?", "gold": [["chat_screenshot_CL-26-0001886", null]]}
+{"id": "R51", "kind": "scan", "question": "Whom did Vikram Bose authorise to receive information about his claim?", "gold": [["Authorisation_CL-26-0002846", null]]}
+{"id": "R52", "kind": "audio", "question": "On what day did Rajesh Mehta register his complaint about the delay on the helpline call?", "gold": [["helpline_recording_0412", null]]}

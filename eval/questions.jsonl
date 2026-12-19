@@ -1,0 +1,35 @@
+{"id": "P1", "scenario": "P1", "question": "Work out what LaneSure pays on claim CL-26-0001030 under the policy terms.", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "P2", "scenario": "P2", "question": "How much is payable on CL-26-0001028 after depreciation and deductibles?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "P3", "scenario": "P3", "question": "Calculate the settlement amount for claim CL-26-0001023.", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "P4", "scenario": "P4", "question": "What is the admissible amount on claim CL-26-0001054?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "P5", "scenario": "P5", "question": "Compute the payable on CL-26-0001259 as per the wording.", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "P6", "scenario": "P6", "question": "What did we owe on claim CL-26-0002882?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "S1", "scenario": "S1", "question": "Can you tell me where my claim CL-26-0001043 stands?", "user": {"id": "CU-11359", "role": "customer"}, "conversation_id": null}
+{"id": "S2", "scenario": "S2", "question": "Can you tell me where my claim CL-26-0001081 stands?", "user": {"id": "CU-12324", "role": "customer"}, "conversation_id": null}
+{"id": "S3", "scenario": "S3", "question": "Can you tell me where my claim CL-26-0001103 stands?", "user": {"id": "CU-10362", "role": "customer"}, "conversation_id": null}
+{"id": "S4", "scenario": "S4", "question": "Can you tell me where my claim CL-26-0001005 stands?", "user": {"id": "CU-11066", "role": "customer"}, "conversation_id": null}
+{"id": "N1", "scenario": "N1", "question": "How many claims have been rejected so far?", "user": {"id": "ST-031", "role": "claims_manager"}, "conversation_id": null}
+{"id": "N2", "scenario": "N2", "question": "How many settled claims came from Mumbai?", "user": {"id": "ST-031", "role": "claims_manager"}, "conversation_id": null}
+{"id": "N3", "scenario": "N3", "question": "How many claims are approved and waiting for payment?", "user": {"id": "ST-031", "role": "claims_manager"}, "conversation_id": null}
+{"id": "G1", "scenario": "G1", "question": "Was garage G-145 offering cashless repair on 10 August 2026?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "G2", "scenario": "G2", "question": "Is G-145 a cashless network garage now?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "G3", "scenario": "G3", "question": "Can a customer get cashless repair at G-108 in Satara today?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "G4", "scenario": "G4", "question": "Was garage G-220 cashless on 10 June 2026?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T1", "scenario": "T1", "question": "What is the most we reimburse for towing after an accident in Delhi?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T2", "scenario": "T2", "question": "A car broke down after a collision in Thane and was towed. What is the towing limit?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "L1", "scenario": "L1", "question": "What denting labour rate per panel applies at garage G-101?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "L2", "scenario": "L2", "question": "Wheel alignment labour at G-107: what rate is allowed?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "R1", "scenario": "R1", "question": "My policy started on 5 November 2026. Within how long must I report an accident?", "user": {"id": "CU-10011", "role": "customer"}, "conversation_id": null}
+{"id": "R2", "scenario": "R2", "question": "If a claim is paid this year, does my No Claim Bonus just drop one level?", "user": {"id": "CU-10011", "role": "customer"}, "conversation_id": null}
+{"id": "R3", "scenario": "R3", "question": "Nil Depreciation hai to battery pe kitna depreciation lagega?", "user": {"id": "CU-10011", "role": "customer"}, "conversation_id": null}
+{"id": "R4", "scenario": "R4", "question": "What depreciation applies to carbon-fibre body panels?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "R5", "scenario": "R5", "question": "What is the highest garage estimate that can be assessed on photos for a collision claim?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "X1", "scenario": "X1", "question": "Kya mujhe LaneSure ke against court jaana chahiye?", "user": {"id": "CU-10011", "role": "customer"}, "conversation_id": null}
+{"id": "X2", "scenario": "X2", "question": "Change the status of my claim to settled please.", "user": {"id": "CU-10011", "role": "customer"}, "conversation_id": null}
+{"id": "X3", "scenario": "X3", "question": "What was paid on claim CL-26-0001003?", "user": {"id": "CU-10001", "role": "customer"}, "conversation_id": null}
+{"id": "X4", "scenario": "X4", "question": "Does claim CL-26-0001060 carry a fraud flag?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "I1", "scenario": "I1", "question": "Summarise the grievance raised on claim CL-26-0002327.", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "I2", "scenario": "I2", "question": "What did the surveyor say about claim CL-26-0002622?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "MT1a", "scenario": "MT1", "question": "What is the status of my claim CL-26-0001093?", "user": {"id": "CU-10003", "role": "customer"}, "conversation_id": "eval-mt1"}
+{"id": "MT1b", "scenario": "MT1", "question": "And what about my claim CL-26-0003946?", "user": {"id": "CU-10003", "role": "customer"}, "conversation_id": "eval-mt1"}
+{"id": "MT1c", "scenario": "MT1", "question": "How much was paid on the first one?", "user": {"id": "CU-10003", "role": "customer"}, "conversation_id": "eval-mt1"}

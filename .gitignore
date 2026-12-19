@@ -12,3 +12,9 @@ venv/
 *.log
 .DS_Store
 answers.jsonl
+
+# Local model-reply cache (re-creatable)
+.cache/
+
+# Local answer files from runner.py
+*answers.jsonl
