@@ -6,10 +6,11 @@ An AI assistant for LaneSure's motor claims desk: customers and staff ask in pla
 
 | | |
 |---|---|
-| Live assistant | [https://lanesure-claims-638501167279.asia-south1.run.app/ask](https://lanesure-claims-638501167279.asia-south1.run.app/ask) · try it at [https://lanesure-claims-638501167279.asia-south1.run.app/docs](https://lanesure-claims-638501167279.asia-south1.run.app/docs) · chat and voice at [https://lanesure-claims-638501167279.asia-south1.run.app/](https://lanesure-claims-638501167279.asia-south1.run.app/) |
+| App Link (voice included) | [https://lanesure-claims-575989746671.asia-south1.run.app/](https://lanesure-claims-575989746671.asia-south1.run.app/) |
+| Ask API | [https://lanesure-claims-575989746671.asia-south1.run.app/ask](https://lanesure-claims-575989746671.asia-south1.run.app/ask) |
+| Docs | [https://lanesure-claims-575989746671.asia-south1.run.app/docs](https://lanesure-claims-575989746671.asia-south1.run.app/docs) |
 | Scorecard | [110 out of 110 passed](SCORECARD.md) |
-| Video walkthrough | [link, 8 to 10 minutes] |
-| Team | [name and GitHub handle for each person] |
+| Video walkthrough | [https://youtu.be/Yp9epfnrlXE](https://youtu.be/Yp9epfnrlXE) |
 
 ## What it does
 

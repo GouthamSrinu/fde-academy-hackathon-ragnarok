@@ -1,5 +1,7 @@
 .git
 **/.env
+env.yaml
+env.yml
 **/__pycache__
 venv
 .venv
