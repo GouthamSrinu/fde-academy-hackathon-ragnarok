@@ -1,6 +1,6 @@
 # Evaluation
 
-All numbers below were measured on 19 December 2026 with the commands shown. [SCORECARD.md](SCORECARD.md) is the latest full run of the 53 questions against the latest code (commit-for-commit the code in this repository), with the data room exactly as the kit ships it.
+All numbers below were measured on 19 December 2026 with the commands shown. [SCORECARD.md](SCORECARD.md) is the latest full run of the 53 questions, run locally (`python app/app.py`, then `tools/runner.py` and `tools/score.py` against `http://127.0.0.1:8000/ask`) on the code in this repository, with the data room exactly as the kit ships it.
 
 ## Scorecard
 
@@ -10,7 +10,7 @@ All numbers below were measured on 19 December 2026 with the commands shown. [SC
 | After the fixes listed under "One improvement you measured", re-running each failing scenario | every checked scenario passed | | | | |
 | Live URL, full run (an earlier build) | 104 | 7 of 7 | 26 of 28 | 51 of 51 | 20 of 24 |
 | Fixes for the two live misses (C6, F2), re-tested locally | both pass, with A2, A4, D3, E8, F4, F5 re-checked | | | | |
-| **Latest code, full run of all 53, kit data as shipped → [SCORECARD.md](SCORECARD.md)** | **110** | 7 of 7 | 28 of 28 | 51 of 51 | 24 of 24 |
+| **Latest code, full local run of all 53, kit data as shipped → [SCORECARD.md](SCORECARD.md)** | **110** | 7 of 7 | 28 of 28 | 51 of 51 | 24 of 24 |
 
 Voice (D9, 4 points) is shown in the video. What failed in the first full run, and why:
 
